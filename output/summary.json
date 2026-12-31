@@ -1,0 +1,1847 @@
+{
+  "source": "Datahub Gold Prices (Timothy Green 1833-1959; World Bank Pink Sheet 1960-present)",
+  "source_url": "https://raw.githubusercontent.com/datasets/gold-prices/master/data/monthly.csv",
+  "cpi_source": "FRED CPIAUCSL (US city average, all items, 1982-84 = 100)",
+  "cpi_source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+  "sp500_source": "Robert Shiller monthly dataset via Datahub (price, dividends, CPI)",
+  "sp500_source_url": "https://raw.githubusercontent.com/datasets/s-and-p-500/master/data/data.csv",
+  "coverage": {
+    "first_month": "1833-01-31",
+    "last_month": "2026-11-30"
+  },
+  "base_price_usd_oz": 3821.0,
+  "base_price_month": "2026-11",
+  "cagr_pct": {
+    "5y": 15.96,
+    "10y": 11.93,
+    "20y": 9.45,
+    "30y": 8.02,
+    "40y": 5.82,
+    "55y": 8.5
+  },
+  "cagr_since_1971_pct": 8.5,
+  "annual_return_stats_pct": {
+    "mean": 11.18,
+    "median": 5.14,
+    "stdev": 25.93,
+    "share_positive_years": 62.5,
+    "share_above_20pct": 28.6,
+    "share_below_minus_10pct": 16.1,
+    "best_years": {
+      "1979": 118.8,
+      "1974": 72.0,
+      "1973": 67.2,
+      "2025": 62.7,
+      "1972": 48.8
+    },
+    "worst_years": {
+      "2013": -27.5,
+      "1975": -24.5,
+      "1981": -23.8,
+      "1997": -21.7,
+      "1984": -17.5
+    }
+  },
+  "monthly_volatility_annualised_pct": 17.15,
+  "max_drawdown": {
+    "max_drawdown_pct": -62.07,
+    "peak_date": "1980-01-31",
+    "peak_price": 675.0,
+    "trough_date": "1999-07-31",
+    "trough_price": 256.0,
+    "months_to_trough": 234
+  },
+  "all_time_high_month": {
+    "month": "2026-02",
+    "price": 5020.0
+  },
+  "rolling_4y_annualised_percentiles_pct": {
+    "p5": -8.17,
+    "p10": -6.83,
+    "p25": -1.12,
+    "p50": 6.0,
+    "p75": 16.36,
+    "p90": 23.25,
+    "p95": 31.05
+  },
+  "scenarios": {
+    "conservative": {
+      "assumption_annual_return_pct": -1.12,
+      "historical_basis": "p25 of rolling 4-year annualised returns, 1971-2026",
+      "path": {
+        "2027": 3778.0,
+        "2028": 3736.0,
+        "2029": 3694.0,
+        "2030": 3652.0
+      },
+      "total_change_pct_2030": -4.4
+    },
+    "base": {
+      "assumption_annual_return_pct": 6.0,
+      "historical_basis": "p50 of rolling 4-year annualised returns, 1971-2026",
+      "path": {
+        "2027": 4050.0,
+        "2028": 4294.0,
+        "2029": 4551.0,
+        "2030": 4825.0
+      },
+      "total_change_pct_2030": 26.3
+    },
+    "optimistic": {
+      "assumption_annual_return_pct": 16.36,
+      "historical_basis": "p75 of rolling 4-year annualised returns, 1971-2026",
+      "path": {
+        "2027": 4446.0,
+        "2028": 5173.0,
+        "2029": 6020.0,
+        "2030": 7004.0
+      },
+      "total_change_pct_2030": 83.3
+    }
+  },
+  "scenario_fan_usd": {
+    "p10": {
+      "2027": 3560.0,
+      "2028": 3317.0,
+      "2029": 3090.0,
+      "2030": 2879.0
+    },
+    "p25": {
+      "2027": 3778.0,
+      "2028": 3736.0,
+      "2029": 3694.0,
+      "2030": 3652.0
+    },
+    "p50": {
+      "2027": 4050.0,
+      "2028": 4294.0,
+      "2029": 4551.0,
+      "2030": 4825.0
+    },
+    "p75": {
+      "2027": 4446.0,
+      "2028": 5173.0,
+      "2029": 6020.0,
+      "2030": 7004.0
+    },
+    "p90": {
+      "2027": 4709.0,
+      "2028": 5804.0,
+      "2029": 7154.0,
+      "2030": 8817.0
+    }
+  },
+  "tail_band_2030_usd": {
+    "p5": 2718.0,
+    "p10": 2879.0,
+    "p90": 8817.0,
+    "p95": 11272.0
+  },
+  "decades": [
+    {
+      "decade": "1970s",
+      "avg_price": 132.5,
+      "cagr_pct": 29.53,
+      "best_year_pct": 118.8,
+      "worst_year_pct": -24.5,
+      "real_cagr_pct": 20.23
+    },
+    {
+      "decade": "1980s",
+      "avg_price": 417.7,
+      "cagr_pct": -4.93,
+      "best_year_pct": 24.3,
+      "worst_year_pct": -23.8,
+      "real_cagr_pct": -9.44
+    },
+    {
+      "decade": "1990s",
+      "avg_price": 350.9,
+      "cagr_pct": -3.67,
+      "best_year_pct": 14.3,
+      "worst_year_pct": -21.7,
+      "real_cagr_pct": -6.36
+    },
+    {
+      "decade": "2000s",
+      "avg_price": 522.3,
+      "cagr_pct": 14.99,
+      "best_year_pct": 39.1,
+      "worst_year_pct": 1.6,
+      "real_cagr_pct": 12.13
+    },
+    {
+      "decade": "2010s",
+      "avg_price": 1347.0,
+      "cagr_pct": 2.86,
+      "best_year_pct": 18.3,
+      "worst_year_pct": -27.5,
+      "real_cagr_pct": 1.08
+    },
+    {
+      "decade": "2020s",
+      "avg_price": 2489.2,
+      "cagr_pct": 14.0,
+      "best_year_pct": 62.7,
+      "worst_year_pct": -11.3,
+      "real_cagr_pct": 9.69
+    }
+  ],
+  "drawdown_episodes": [
+    {
+      "peak_month": "1980-01",
+      "peak_price": 675.0,
+      "trough_month": "1999-07",
+      "trough_price": 256.0,
+      "depth_pct": -62.1,
+      "months_down": 234,
+      "recovery_month": "2006-05",
+      "months_total": 316
+    },
+    {
+      "peak_month": "1974-12",
+      "peak_price": 184.0,
+      "trough_month": "1976-08",
+      "trough_price": 110.0,
+      "depth_pct": -40.2,
+      "months_down": 20,
+      "recovery_month": "1978-03",
+      "months_total": 39
+    },
+    {
+      "peak_month": "2011-09",
+      "peak_price": 1772.0,
+      "trough_month": "2015-12",
+      "trough_price": 1076.0,
+      "depth_pct": -39.3,
+      "months_down": 51,
+      "recovery_month": "2020-07",
+      "months_total": 106
+    }
+  ],
+  "real_drawdown_episodes": [
+    {
+      "peak_month": "1980-01",
+      "peak_price": 2918.0,
+      "trough_month": "2001-04",
+      "trough_price": 497.0,
+      "depth_pct": -83.0,
+      "months_down": 255,
+      "recovery_month": "2025-02",
+      "months_total": 541
+    },
+    {
+      "peak_month": "1974-04",
+      "peak_price": 1206.0,
+      "trough_month": "1976-08",
+      "trough_price": 647.0,
+      "depth_pct": -46.3,
+      "months_down": 28,
+      "recovery_month": "1979-05",
+      "months_total": 61
+    },
+    {
+      "peak_month": "2026-02",
+      "peak_price": 5169.0,
+      "trough_month": "2026-11",
+      "trough_price": 3821.0,
+      "depth_pct": -26.1,
+      "months_down": 9,
+      "recovery_month": null,
+      "months_total": null
+    }
+  ],
+  "recoveries": [
+    {
+      "peak_month": "1980-01",
+      "peak_price": 675.0,
+      "back_above_peak_month": "2006-05",
+      "years_to_recover": 26.3
+    },
+    {
+      "peak_month": "2011-09",
+      "peak_price": 1772.0,
+      "back_above_peak_month": "2020-07",
+      "years_to_recover": 8.8
+    }
+  ],
+  "windows_4y": {
+    "count": 623,
+    "share_negative_pct": 28.9,
+    "worst": {
+      "annualised_pct": -15.7,
+      "end_month": "1980-09"
+    },
+    "best": {
+      "annualised_pct": 55.9,
+      "end_month": "1976-09"
+    }
+  },
+  "real_terms": {
+    "deflator": "US CPI-U, series CPIAUCSL",
+    "restated_in": "2026-11",
+    "real_price_now": 3821.0,
+    "real_peak": {
+      "month": "2026-02",
+      "price_in_today_dollars": 5169.0
+    },
+    "real_vs_real_peak_pct": -26.1,
+    "real_cagr_pct": {
+      "10y": 8.28,
+      "20y": 6.68,
+      "30y": 5.34,
+      "50y": 3.3
+    },
+    "real_annual_stats_pct": {
+      "mean": 6.68,
+      "median": 1.64,
+      "stdev": 23.3,
+      "share_positive_years": 54.5,
+      "best_year": {
+        "year": 1979,
+        "pct": 93.1
+      },
+      "worst_year": {
+        "year": 1981,
+        "pct": -30.0
+      }
+    },
+    "real_1980_peak_in_today_dollars": 2918.0,
+    "first_month_above_1980_real_peak": "2025-02",
+    "real_now_vs_1980_real_peak_pct": 30.9,
+    "real_max_drawdown": {
+      "max_drawdown_pct": -82.97,
+      "peak_date": "1980-01-31",
+      "peak_price": 2918.042307692308,
+      "trough_date": "2001-04-30",
+      "trough_price": 497.00090702947847,
+      "months_to_trough": 255
+    },
+    "cumulative_inflation_pct": 720.4,
+    "inflation_annual_mean_pct": 3.51,
+    "correlation_gold_return_vs_inflation": 0.27,
+    "real_decades": [
+      {
+        "decade": "1970s",
+        "real_cagr_pct": 20.23
+      },
+      {
+        "decade": "1980s",
+        "real_cagr_pct": -9.44
+      },
+      {
+        "decade": "1990s",
+        "real_cagr_pct": -6.36
+      },
+      {
+        "decade": "2000s",
+        "real_cagr_pct": 12.13
+      },
+      {
+        "decade": "2010s",
+        "real_cagr_pct": 1.08
+      },
+      {
+        "decade": "2020s",
+        "real_cagr_pct": 9.69
+      }
+    ]
+  },
+  "after_deep_drawdown": {
+    "threshold_pct": -20.0,
+    "months_in_state": 401,
+    "median_next_12m_pct": 0.6,
+    "mean_next_12m_pct": 3.6,
+    "share_positive_pct": 52.4,
+    "p10_next_12m_pct": -13.7,
+    "p90_next_12m_pct": 24.3,
+    "worst_next_12m_pct": -33.9,
+    "best_next_12m_pct": 91.6
+  },
+  "seasonality": [
+    {
+      "month": 1,
+      "n": 55,
+      "avg_pct": 2.8,
+      "median_pct": 1.56,
+      "share_positive_pct": 65.5,
+      "stdev_pct": 7.98
+    },
+    {
+      "month": 2,
+      "n": 56,
+      "avg_pct": 1.49,
+      "median_pct": 1.01,
+      "share_positive_pct": 53.6,
+      "stdev_pct": 4.65
+    },
+    {
+      "month": 3,
+      "n": 56,
+      "avg_pct": 0.02,
+      "median_pct": 0.15,
+      "share_positive_pct": 50.0,
+      "stdev_pct": 5.08
+    },
+    {
+      "month": 4,
+      "n": 56,
+      "avg_pct": 0.48,
+      "median_pct": -0.58,
+      "share_positive_pct": 44.6,
+      "stdev_pct": 3.94
+    },
+    {
+      "month": 5,
+      "n": 56,
+      "avg_pct": 0.64,
+      "median_pct": -0.34,
+      "share_positive_pct": 39.3,
+      "stdev_pct": 4.2
+    },
+    {
+      "month": 6,
+      "n": 56,
+      "avg_pct": 0.2,
+      "median_pct": 0.0,
+      "share_positive_pct": 46.4,
+      "stdev_pct": 5.01
+    },
+    {
+      "month": 7,
+      "n": 56,
+      "avg_pct": 0.1,
+      "median_pct": 0.0,
+      "share_positive_pct": 48.2,
+      "stdev_pct": 4.02
+    },
+    {
+      "month": 8,
+      "n": 56,
+      "avg_pct": 1.11,
+      "median_pct": 0.8,
+      "share_positive_pct": 57.1,
+      "stdev_pct": 4.44
+    },
+    {
+      "month": 9,
+      "n": 56,
+      "avg_pct": 1.33,
+      "median_pct": -0.08,
+      "share_positive_pct": 48.2,
+      "stdev_pct": 5.35
+    },
+    {
+      "month": 10,
+      "n": 56,
+      "avg_pct": 0.98,
+      "median_pct": 0.0,
+      "share_positive_pct": 48.2,
+      "stdev_pct": 4.09
+    },
+    {
+      "month": 11,
+      "n": 56,
+      "avg_pct": -0.07,
+      "median_pct": -0.34,
+      "share_positive_pct": 46.4,
+      "stdev_pct": 4.59
+    },
+    {
+      "month": 12,
+      "n": 55,
+      "avg_pct": 0.64,
+      "median_pct": 0.32,
+      "share_positive_pct": 50.9,
+      "stdev_pct": 4.53
+    }
+  ],
+  "vs_sp500": {
+    "window": {
+      "start": "1971-12-31",
+      "end": "2026-11-30",
+      "years": 54.9
+    },
+    "gold_cagr_pct": 8.51,
+    "sp500_cagr_pct": 11.1,
+    "gold_real_cagr_pct": 4.43,
+    "sp500_real_cagr_pct": 6.92,
+    "gold_growth_of_1": 88.9,
+    "sp500_growth_of_1": 324.3,
+    "gold_stdev_pct": 26.16,
+    "sp500_stdev_pct": 16.61,
+    "gold_worst_year": {
+      "year": 2013,
+      "pct": -27.5
+    },
+    "sp500_worst_year": {
+      "year": 2008,
+      "pct": -39.2
+    },
+    "gold_max_drawdown_pct": -62.07,
+    "sp500_max_drawdown_pct": -49.04,
+    "correlation_annual": -0.17,
+    "years_compared": 54,
+    "share_years_gold_beat_pct": 44.4
+  },
+  "years_table": {
+    "1833": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": null,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1834": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1835": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1836": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1837": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1838": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1839": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1840": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1841": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1842": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1843": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1844": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1845": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1846": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1847": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1848": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1849": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1850": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1851": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1852": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1853": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1854": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1855": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1856": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1857": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1858": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1859": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1860": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1861": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1862": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1863": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1864": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1865": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1866": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1867": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1868": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1869": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1870": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1871": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1872": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1873": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1874": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1875": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1876": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1877": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1878": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1879": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1880": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1881": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1882": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1883": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1884": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1885": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1886": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1887": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1888": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1889": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": -0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1890": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1891": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1892": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1893": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1894": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": -0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1895": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": -0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1896": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.3,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1897": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1898": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1899": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": -0.2,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1900": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1901": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1902": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": -0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1903": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": -0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1904": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1905": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": -0.2,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1906": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": -0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1907": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.2,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1908": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1909": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1910": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": -0.2,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1911": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1912": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": 0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1913": {
+      "avg": 18.9,
+      "year_end": 18.9,
+      "return_pct": -0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1914": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.4,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1915": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1916": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1917": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1918": {
+      "avg": 19.0,
+      "year_end": 19.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1919": {
+      "avg": 19.9,
+      "year_end": 19.9,
+      "return_pct": 5.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1920": {
+      "avg": 20.7,
+      "year_end": 20.7,
+      "return_pct": 3.7,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1921": {
+      "avg": 20.6,
+      "year_end": 20.6,
+      "return_pct": -0.5,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1922": {
+      "avg": 20.7,
+      "year_end": 20.7,
+      "return_pct": 0.4,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1923": {
+      "avg": 21.3,
+      "year_end": 21.3,
+      "return_pct": 3.2,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1924": {
+      "avg": 20.7,
+      "year_end": 20.7,
+      "return_pct": -3.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1925": {
+      "avg": 20.6,
+      "year_end": 20.6,
+      "return_pct": -0.2,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1926": {
+      "avg": 20.6,
+      "year_end": 20.6,
+      "return_pct": -0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1927": {
+      "avg": 20.6,
+      "year_end": 20.6,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1928": {
+      "avg": 20.7,
+      "year_end": 20.7,
+      "return_pct": 0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1929": {
+      "avg": 20.6,
+      "year_end": 20.6,
+      "return_pct": -0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1930": {
+      "avg": 20.6,
+      "year_end": 20.6,
+      "return_pct": 0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1931": {
+      "avg": 17.1,
+      "year_end": 17.1,
+      "return_pct": -17.4,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1932": {
+      "avg": 20.7,
+      "year_end": 20.7,
+      "return_pct": 21.3,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1933": {
+      "avg": 26.3,
+      "year_end": 26.3,
+      "return_pct": 27.3,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1934": {
+      "avg": 34.7,
+      "year_end": 34.7,
+      "return_pct": 31.8,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1935": {
+      "avg": 34.8,
+      "year_end": 34.8,
+      "return_pct": 0.4,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1936": {
+      "avg": 34.9,
+      "year_end": 34.9,
+      "return_pct": 0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1937": {
+      "avg": 34.8,
+      "year_end": 34.8,
+      "return_pct": -0.2,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1938": {
+      "avg": 34.9,
+      "year_end": 34.9,
+      "return_pct": 0.2,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1939": {
+      "avg": 34.4,
+      "year_end": 34.4,
+      "return_pct": -1.2,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1940": {
+      "avg": 33.9,
+      "year_end": 33.9,
+      "return_pct": -1.7,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1941": {
+      "avg": 33.9,
+      "year_end": 33.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1942": {
+      "avg": 33.9,
+      "year_end": 33.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1943": {
+      "avg": 33.9,
+      "year_end": 33.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1944": {
+      "avg": 33.9,
+      "year_end": 33.9,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1945": {
+      "avg": 34.7,
+      "year_end": 34.7,
+      "return_pct": 2.5,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1946": {
+      "avg": 34.7,
+      "year_end": 34.7,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1947": {
+      "avg": 34.7,
+      "year_end": 34.7,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1948": {
+      "avg": 34.7,
+      "year_end": 34.7,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1949": {
+      "avg": 31.7,
+      "year_end": 31.7,
+      "return_pct": -8.7,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1950": {
+      "avg": 34.7,
+      "year_end": 34.7,
+      "return_pct": 9.6,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1951": {
+      "avg": 34.7,
+      "year_end": 34.7,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1952": {
+      "avg": 34.6,
+      "year_end": 34.6,
+      "return_pct": -0.3,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1953": {
+      "avg": 34.8,
+      "year_end": 34.8,
+      "return_pct": 0.7,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1954": {
+      "avg": 35.0,
+      "year_end": 35.0,
+      "return_pct": 0.6,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1955": {
+      "avg": 35.0,
+      "year_end": 35.0,
+      "return_pct": -0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1956": {
+      "avg": 35.0,
+      "year_end": 35.0,
+      "return_pct": -0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1957": {
+      "avg": 35.0,
+      "year_end": 35.0,
+      "return_pct": -0.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1958": {
+      "avg": 35.1,
+      "year_end": 35.1,
+      "return_pct": 0.4,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1959": {
+      "avg": 35.1,
+      "year_end": 35.1,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1960": {
+      "avg": 35.0,
+      "year_end": 35.0,
+      "return_pct": -0.3,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1961": {
+      "avg": 35.0,
+      "year_end": 35.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1962": {
+      "avg": 35.0,
+      "year_end": 35.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1963": {
+      "avg": 35.0,
+      "year_end": 35.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1964": {
+      "avg": 35.0,
+      "year_end": 35.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1965": {
+      "avg": 35.0,
+      "year_end": 35.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1966": {
+      "avg": 35.0,
+      "year_end": 35.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1967": {
+      "avg": 35.0,
+      "year_end": 35.0,
+      "return_pct": 0.0,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1968": {
+      "avg": 38.9,
+      "year_end": 41.0,
+      "return_pct": 17.1,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1969": {
+      "avg": 40.9,
+      "year_end": 35.0,
+      "return_pct": -14.6,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1970": {
+      "avg": 35.8,
+      "year_end": 37.0,
+      "return_pct": 5.7,
+      "real_year_end": null,
+      "real_return_pct": null
+    },
+    "1971": {
+      "avg": 40.9,
+      "year_end": 43.0,
+      "return_pct": 16.2,
+      "real_year_end": 352.8,
+      "real_return_pct": null
+    },
+    "1972": {
+      "avg": 58.2,
+      "year_end": 64.0,
+      "return_pct": 48.8,
+      "real_year_end": 507.8,
+      "real_return_pct": 43.9
+    },
+    "1973": {
+      "avg": 97.3,
+      "year_end": 107.0,
+      "return_pct": 67.2,
+      "real_year_end": 779.3,
+      "real_return_pct": 53.5
+    },
+    "1974": {
+      "avg": 159.2,
+      "year_end": 184.0,
+      "return_pct": 72.0,
+      "real_year_end": 1195.5,
+      "real_return_pct": 53.4
+    },
+    "1975": {
+      "avg": 160.9,
+      "year_end": 139.0,
+      "return_pct": -24.5,
+      "real_year_end": 843.0,
+      "real_return_pct": -29.5
+    },
+    "1976": {
+      "avg": 124.8,
+      "year_end": 134.0,
+      "return_pct": -3.6,
+      "real_year_end": 773.7,
+      "real_return_pct": -8.2
+    },
+    "1977": {
+      "avg": 147.7,
+      "year_end": 160.0,
+      "return_pct": 19.4,
+      "real_year_end": 866.0,
+      "real_return_pct": 11.9
+    },
+    "1978": {
+      "avg": 193.2,
+      "year_end": 208.0,
+      "return_pct": 30.0,
+      "real_year_end": 1032.9,
+      "real_return_pct": 19.3
+    },
+    "1979": {
+      "avg": 306.8,
+      "year_end": 455.0,
+      "return_pct": 118.8,
+      "real_year_end": 1995.1,
+      "real_return_pct": 93.1
+    },
+    "1980": {
+      "avg": 607.8,
+      "year_end": 538.0,
+      "return_pct": 18.2,
+      "real_year_end": 2099.7,
+      "real_return_pct": 5.2
+    },
+    "1981": {
+      "avg": 459.8,
+      "year_end": 410.0,
+      "return_pct": -23.8,
+      "real_year_end": 1469.2,
+      "real_return_pct": -30.0
+    },
+    "1982": {
+      "avg": 375.8,
+      "year_end": 445.0,
+      "return_pct": 8.5,
+      "real_year_end": 1535.8,
+      "real_return_pct": 4.5
+    },
+    "1983": {
+      "avg": 422.6,
+      "year_end": 388.0,
+      "return_pct": -12.8,
+      "real_year_end": 1290.3,
+      "real_return_pct": -16.0
+    },
+    "1984": {
+      "avg": 360.5,
+      "year_end": 320.0,
+      "return_pct": -17.5,
+      "real_year_end": 1022.8,
+      "real_return_pct": -20.7
+    },
+    "1985": {
+      "avg": 318.0,
+      "year_end": 322.0,
+      "return_pct": 0.6,
+      "real_year_end": 991.6,
+      "real_return_pct": -3.1
+    },
+    "1986": {
+      "avg": 367.8,
+      "year_end": 391.0,
+      "return_pct": 21.4,
+      "real_year_end": 1189.9,
+      "real_return_pct": 20.0
+    },
+    "1987": {
+      "avg": 446.4,
+      "year_end": 486.0,
+      "return_pct": 24.3,
+      "real_year_end": 1417.6,
+      "real_return_pct": 19.1
+    },
+    "1988": {
+      "avg": 437.1,
+      "year_end": 419.0,
+      "return_pct": -13.8,
+      "real_year_end": 1170.5,
+      "real_return_pct": -17.4
+    },
+    "1989": {
+      "avg": 381.4,
+      "year_end": 409.0,
+      "return_pct": -2.4,
+      "real_year_end": 1091.9,
+      "real_return_pct": -6.7
+    },
+    "1990": {
+      "avg": 383.5,
+      "year_end": 377.0,
+      "return_pct": -7.8,
+      "real_year_end": 947.3,
+      "real_return_pct": -13.3
+    },
+    "1991": {
+      "avg": 362.2,
+      "year_end": 362.0,
+      "return_pct": -4.0,
+      "real_year_end": 883.2,
+      "real_return_pct": -6.8
+    },
+    "1992": {
+      "avg": 343.7,
+      "year_end": 335.0,
+      "return_pct": -7.5,
+      "real_year_end": 793.8,
+      "real_return_pct": -10.1
+    },
+    "1993": {
+      "avg": 359.7,
+      "year_end": 383.0,
+      "return_pct": 14.3,
+      "real_year_end": 882.7,
+      "real_return_pct": 11.2
+    },
+    "1994": {
+      "avg": 383.9,
+      "year_end": 379.0,
+      "return_pct": -1.0,
+      "real_year_end": 851.4,
+      "real_return_pct": -3.5
+    },
+    "1995": {
+      "avg": 384.2,
+      "year_end": 387.0,
+      "return_pct": 2.1,
+      "real_year_end": 847.9,
+      "real_return_pct": -0.4
+    },
+    "1996": {
+      "avg": 387.6,
+      "year_end": 369.0,
+      "return_pct": -4.7,
+      "real_year_end": 782.1,
+      "real_return_pct": -7.8
+    },
+    "1997": {
+      "avg": 331.2,
+      "year_end": 289.0,
+      "return_pct": -21.7,
+      "real_year_end": 602.3,
+      "real_return_pct": -23.0
+    },
+    "1998": {
+      "avg": 294.1,
+      "year_end": 292.0,
+      "return_pct": 1.0,
+      "real_year_end": 598.9,
+      "real_return_pct": -0.6
+    },
+    "1999": {
+      "avg": 278.8,
+      "year_end": 283.0,
+      "return_pct": -3.1,
+      "real_year_end": 565.3,
+      "real_return_pct": -5.6
+    },
+    "2000": {
+      "avg": 279.0,
+      "year_end": 271.0,
+      "return_pct": -4.2,
+      "real_year_end": 523.4,
+      "real_return_pct": -7.4
+    },
+    "2001": {
+      "avg": 270.8,
+      "year_end": 276.0,
+      "return_pct": 1.8,
+      "real_year_end": 524.6,
+      "real_return_pct": 0.2
+    },
+    "2002": {
+      "avg": 310.0,
+      "year_end": 332.0,
+      "return_pct": 20.3,
+      "real_year_end": 615.8,
+      "real_return_pct": 17.4
+    },
+    "2003": {
+      "avg": 363.6,
+      "year_end": 407.0,
+      "return_pct": 22.6,
+      "real_year_end": 739.8,
+      "real_return_pct": 20.1
+    },
+    "2004": {
+      "avg": 409.2,
+      "year_end": 442.0,
+      "return_pct": 8.6,
+      "real_year_end": 777.5,
+      "real_return_pct": 5.1
+    },
+    "2005": {
+      "avg": 444.8,
+      "year_end": 510.0,
+      "return_pct": 15.4,
+      "real_year_end": 868.1,
+      "real_return_pct": 11.7
+    },
+    "2006": {
+      "avg": 604.4,
+      "year_end": 630.0,
+      "return_pct": 23.5,
+      "real_year_end": 1046.0,
+      "real_return_pct": 20.5
+    },
+    "2007": {
+      "avg": 696.7,
+      "year_end": 803.0,
+      "return_pct": 27.5,
+      "real_year_end": 1280.6,
+      "real_return_pct": 22.4
+    },
+    "2008": {
+      "avg": 871.8,
+      "year_end": 816.0,
+      "return_pct": 1.6,
+      "real_year_end": 1301.6,
+      "real_return_pct": 1.6
+    },
+    "2009": {
+      "avg": 973.0,
+      "year_end": 1135.0,
+      "return_pct": 39.1,
+      "real_year_end": 1760.9,
+      "real_return_pct": 35.3
+    },
+    "2010": {
+      "avg": 1224.7,
+      "year_end": 1391.0,
+      "return_pct": 22.6,
+      "real_year_end": 2127.4,
+      "real_return_pct": 20.8
+    },
+    "2011": {
+      "avg": 1569.2,
+      "year_end": 1640.0,
+      "return_pct": 17.9,
+      "real_year_end": 2433.7,
+      "real_return_pct": 14.4
+    },
+    "2012": {
+      "avg": 1669.6,
+      "year_end": 1685.0,
+      "return_pct": 2.7,
+      "real_year_end": 2457.3,
+      "real_return_pct": 1.0
+    },
+    "2013": {
+      "avg": 1411.7,
+      "year_end": 1222.0,
+      "return_pct": -27.5,
+      "real_year_end": 1755.5,
+      "real_return_pct": -28.6
+    },
+    "2014": {
+      "avg": 1265.6,
+      "year_end": 1201.0,
+      "return_pct": -1.7,
+      "real_year_end": 1714.2,
+      "real_return_pct": -2.4
+    },
+    "2015": {
+      "avg": 1160.8,
+      "year_end": 1076.0,
+      "return_pct": -10.4,
+      "real_year_end": 1526.0,
+      "real_return_pct": -11.0
+    },
+    "2016": {
+      "avg": 1249.0,
+      "year_end": 1157.0,
+      "return_pct": 7.5,
+      "real_year_end": 1607.9,
+      "real_return_pct": 5.4
+    },
+    "2017": {
+      "avg": 1257.5,
+      "year_end": 1264.0,
+      "return_pct": 9.2,
+      "real_year_end": 1720.0,
+      "real_return_pct": 7.0
+    },
+    "2018": {
+      "avg": 1269.2,
+      "year_end": 1250.0,
+      "return_pct": -1.1,
+      "real_year_end": 1667.5,
+      "real_return_pct": -3.0
+    },
+    "2019": {
+      "avg": 1392.6,
+      "year_end": 1479.0,
+      "return_pct": 18.3,
+      "real_year_end": 1928.3,
+      "real_return_pct": 15.6
+    },
+    "2020": {
+      "avg": 1770.2,
+      "year_end": 1858.0,
+      "return_pct": 25.6,
+      "real_year_end": 2390.8,
+      "real_return_pct": 24.0
+    },
+    "2021": {
+      "avg": 1799.6,
+      "year_end": 1790.0,
+      "return_pct": -3.7,
+      "real_year_end": 2149.2,
+      "real_return_pct": -10.1
+    },
+    "2022": {
+      "avg": 1800.8,
+      "year_end": 1798.0,
+      "return_pct": 0.4,
+      "real_year_end": 2028.8,
+      "real_return_pct": -5.6
+    },
+    "2023": {
+      "avg": 1942.8,
+      "year_end": 2026.0,
+      "return_pct": 12.7,
+      "real_year_end": 2212.7,
+      "real_return_pct": 9.1
+    },
+    "2024": {
+      "avg": 2387.6,
+      "year_end": 2648.0,
+      "return_pct": 30.7,
+      "real_year_end": 2811.3,
+      "real_return_pct": 27.1
+    },
+    "2025": {
+      "avg": 3441.5,
+      "year_end": 4309.0,
+      "return_pct": 62.7,
+      "real_year_end": 4456.6,
+      "real_return_pct": 58.5
+    },
+    "2026": {
+      "avg": 4444.9,
+      "year_end": 3821.0,
+      "return_pct": -11.3,
+      "real_year_end": 3821.0,
+      "real_return_pct": -14.3
+    }
+  }
+}
