@@ -510,6 +510,39 @@
     "years_compared": 54,
     "share_years_gold_beat_pct": 44.4
   },
+  "gold_in_ils": {
+    "window": {
+      "first_month": "2000-01",
+      "last_month": "2026-11",
+      "years": 26.8
+    },
+    "usd_ils_first": 4.092,
+    "usd_ils_last": 3.244,
+    "usd_ils_change_pct": -20.7,
+    "gold_usd_first": 284,
+    "gold_usd_last": 3821,
+    "gold_ils_first": 1162,
+    "gold_ils_last": 12397,
+    "gold_usd_cagr_pct": 10.17,
+    "gold_ils_cagr_pct": 9.22,
+    "gold_usd_total_pct": 1245.4,
+    "gold_ils_total_pct": 966.9,
+    "gold_ils_peak": {
+      "month": "2026-02",
+      "price": 15582
+    },
+    "gold_ils_now_vs_peak_pct": -20.4,
+    "gold_ils_max_drawdown": {
+      "max_drawdown_pct": -39.37,
+      "peak_date": "2012-09-30",
+      "peak_price": 6885.072,
+      "trough_date": "2015-12-31",
+      "trough_price": 4174.4496,
+      "months_to_trough": 39
+    },
+    "ytd_usd_pct": -11.3,
+    "ytd_ils_pct": -10.5
+  },
   "years_table": {
     "1833": {
       "avg": 18.9,
