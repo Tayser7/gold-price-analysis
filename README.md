@@ -124,7 +124,7 @@ A buyer who saves in shekels does not spend dollars, so the appendix of the repo
 in ILS. The exchange rate comes from the ECB reference rates, averaged to a month
 (`data/usd_ils_ecb.csv`); the euro rates begin in January 2000, so this part covers 27 years rather than 55.
 An ounce went from ILS 1,162 in January 2000 to ILS 12,397 in November 2026, 9.2% a year against 10.2% in
-dollars: the shekel strengthened about 21% over the same period, which trims the local return.
+dollars: the dollar fell about 21% against the shekel over the same period, which trims the local return.
 
 ![Gold in shekels against gold in dollars](charts/chart_12_gold_ils.png)
 
