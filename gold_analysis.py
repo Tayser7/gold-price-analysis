@@ -15,7 +15,14 @@ Data
    Source: FRED, Federal Reserve Bank of St. Louis.
    Cached: data/cpi_us_cpiu.csv.
 
-3. S&P 500, monthly, with trailing dividends and the same CPI.
+3. US dollar against the Israeli shekel, monthly average, derived from the
+   European Central Bank's daily reference rates: ILS per EUR divided by
+   USD per EUR.
+   Source: ECB Data Portal, series EXR.D.ILS.EUR.SP00.A and EXR.D.USD.EUR.SP00.A.
+   Cached: data/usd_ils_ecb.csv. Covers 2000-01 onwards, which is where the
+   euro reference rates begin.
+
+4. S&P 500, monthly, with trailing dividends and the same CPI.
    Source: Robert Shiller's monthly dataset, mirrored by Datahub
    (https://github.com/datasets/s-and-p-500).
    Cached: data/sp500_shiller.csv.
@@ -29,7 +36,7 @@ What this script produces
 - The distribution of every overlapping 4-year window since 1971. That
   distribution, not a model, is what the 2027-2030 scenarios are built from.
 - Seasonality by calendar month, and a comparison against the S&P 500.
-- Eleven charts with English labels (matplotlib does not shape Arabic) and
+- Twelve charts with English labels (matplotlib does not shape Arabic) and
   output/summary.json, which every figure in the report is read from.
 
 Run
@@ -63,12 +70,15 @@ DATA = ROOT / "data"
 GOLD_CSV = DATA / "monthly_gold_usd.csv"
 CPI_CSV = DATA / "cpi_us_cpiu.csv"
 SP500_CSV = DATA / "sp500_shiller.csv"
+ILS_CSV = DATA / "usd_ils_ecb.csv"
 CHARTS = ROOT / "charts"
 OUTPUT = ROOT / "output"
 
 GOLD_URL = "https://raw.githubusercontent.com/datasets/gold-prices/master/data/monthly.csv"
 CPI_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL"
 SP500_URL = "https://raw.githubusercontent.com/datasets/s-and-p-500/master/data/data.csv"
+ECB_ILS_URL = "https://data-api.ecb.europa.eu/service/data/EXR/D.ILS.EUR.SP00.A?format=csvdata"
+ECB_USD_URL = "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata"
 
 # The dollar left gold in August 1971. Before that the price was fixed by
 # policy, so the whole modern market starts there.
@@ -105,6 +115,7 @@ def download_data() -> None:
         with urllib.request.urlopen(url, timeout=90) as resp:
             dest.write_bytes(resp.read())
         print(f"downloaded -> {dest.name}")
+    _download_usd_ils()
 
 
 def _month_end(ts: pd.Series) -> pd.Series:
@@ -139,6 +150,95 @@ def load_sp500() -> pd.DataFrame:
     df["tr"] = (df["price"] + df["dividend"] / 12) / prev - 1
     df["growth"] = (1 + df["tr"].fillna(0)).cumprod()
     return df.dropna(subset=["price"])
+
+
+def _download_usd_ils() -> None:
+    """Fetch both ECB legs and cache the monthly average of ILS per USD."""
+    import csv as _csv
+    import io
+    import statistics
+    import tempfile
+
+    def _series(url: str) -> dict[str, float]:
+        with urllib.request.urlopen(url, timeout=90) as resp:
+            text = resp.read().decode("utf-8")
+        out = {}
+        for row in _csv.DictReader(io.StringIO(text)):
+            value = row.get("OBS_VALUE", "")
+            if value in ("", "-"):
+                continue
+            out[row["TIME_PERIOD"]] = float(value)
+        return out
+
+    ils = _series(ECB_ILS_URL)
+    usd = _series(ECB_USD_URL)
+    by_month: dict[str, list[float]] = {}
+    for day in sorted(set(ils) & set(usd)):
+        by_month.setdefault(day[:7], []).append(ils[day] / usd[day])
+
+    with open(ILS_CSV, "w", newline="", encoding="utf-8") as f:
+        writer = _csv.writer(f)
+        writer.writerow(["month", "usd_ils", "observations"])
+        for month in sorted(by_month):
+            values = by_month[month]
+            if len(values) >= 5:  # skip months with too few trading days
+                writer.writerow([month, round(statistics.fmean(values), 4), len(values)])
+    print(f"downloaded -> {ILS_CSV.name}")
+
+
+def load_usd_ils() -> pd.Series:
+    """Israeli shekels per US dollar, monthly average."""
+    df = pd.read_csv(ILS_CSV)
+    df["date"] = _month_end(df["month"] + "-01")
+    return df.set_index("date")["usd_ils"].astype(float).sort_index().dropna()
+
+
+def gold_in_ils(monthly: pd.Series, fx: pd.Series) -> pd.DataFrame:
+    """Gold priced in shekels: the dollar price times shekels per dollar."""
+    df = pd.concat([monthly.rename("usd"), fx.rename("usd_ils")], axis=1, join="inner").dropna()
+    df["ils"] = df["usd"] * df["usd_ils"]
+    return df
+
+
+def ils_summary(monthly: pd.Series, fx: pd.Series) -> dict:
+    df = gold_in_ils(monthly, fx)
+    first, last = df.index[0], df.index[-1]
+    years = (last - first).days / 365.25
+
+    def _cagr(series: pd.Series) -> float:
+        return ((series.iloc[-1] / series.iloc[0]) ** (1 / years) - 1) * 100
+
+    prev_year = df[df.index.year == last.year - 1]
+    if len(prev_year):
+        ytd_usd = (df["usd"].iloc[-1] / prev_year["usd"].iloc[-1] - 1) * 100
+        ytd_ils = (df["ils"].iloc[-1] / prev_year["ils"].iloc[-1] - 1) * 100
+    else:
+        ytd_usd = ytd_ils = float("nan")
+    peak_month = df["ils"].idxmax()
+
+    return {
+        "window": {
+            "first_month": first.strftime("%Y-%m"),
+            "last_month": last.strftime("%Y-%m"),
+            "years": round(years, 1),
+        },
+        "usd_ils_first": round(float(df["usd_ils"].iloc[0]), 3),
+        "usd_ils_last": round(float(df["usd_ils"].iloc[-1]), 3),
+        "usd_ils_change_pct": round(float((df["usd_ils"].iloc[-1] / df["usd_ils"].iloc[0] - 1) * 100), 1),
+        "gold_usd_first": round(float(df["usd"].iloc[0])),
+        "gold_usd_last": round(float(df["usd"].iloc[-1])),
+        "gold_ils_first": round(float(df["ils"].iloc[0])),
+        "gold_ils_last": round(float(df["ils"].iloc[-1])),
+        "gold_usd_cagr_pct": round(_cagr(df["usd"]), 2),
+        "gold_ils_cagr_pct": round(_cagr(df["ils"]), 2),
+        "gold_usd_total_pct": round(float((df["usd"].iloc[-1] / df["usd"].iloc[0] - 1) * 100), 1),
+        "gold_ils_total_pct": round(float((df["ils"].iloc[-1] / df["ils"].iloc[0] - 1) * 100), 1),
+        "gold_ils_peak": {"month": peak_month.strftime("%Y-%m"), "price": round(float(df["ils"].max()))},
+        "gold_ils_now_vs_peak_pct": round(float((df["ils"].iloc[-1] / df["ils"].max() - 1) * 100), 1),
+        "gold_ils_max_drawdown": max_drawdown(df["ils"]),
+        "ytd_usd_pct": None if ytd_usd != ytd_usd else round(float(ytd_usd), 1),
+        "ytd_ils_pct": None if ytd_ils != ytd_ils else round(float(ytd_ils), 1),
+    }
 
 
 def deflate(series: pd.Series, cpi: pd.Series) -> pd.Series:
@@ -381,7 +481,9 @@ def sp500_stats(sp: pd.DataFrame, gold: pd.Series, cpi: pd.Series) -> dict:
     }
 
 
-def build_summary(monthly: pd.Series, cpi: pd.Series, sp: pd.DataFrame) -> dict:
+def build_summary(
+    monthly: pd.Series, cpi: pd.Series, sp: pd.DataFrame, fx: pd.Series | None = None
+) -> dict:
     as_of = monthly.index[-1]
     modern = monthly[monthly.index.year >= MODERN_START]
     real = deflate(modern, cpi)
@@ -557,6 +659,7 @@ def build_summary(monthly: pd.Series, cpi: pd.Series, sp: pd.DataFrame) -> dict:
         "after_deep_drawdown": after_deep_drawdown(monthly),
         "seasonality": seas.to_dict(orient="records"),
         "vs_sp500": sp_stats,
+        "gold_in_ils": ils_summary(monthly, fx) if fx is not None else {},
         "years_table": {
             str(int(y)): {
                 "avg": round(float(r.avg_price), 1),
@@ -578,6 +681,10 @@ def build_summary(monthly: pd.Series, cpi: pd.Series, sp: pd.DataFrame) -> dict:
 # --------------------------------------------------------------------------- #
 # Charts (English labels on purpose: matplotlib does not shape Arabic)
 # --------------------------------------------------------------------------- #
+def month_name_short(ts: pd.Timestamp) -> str:
+    return ts.strftime("%B %Y")
+
+
 def _usd(x, _=None):
     return f"${x:,.0f}"
 
@@ -859,6 +966,33 @@ def chart_vs_sp500(monthly: pd.Series, sp: pd.DataFrame) -> Path:
     return out
 
 
+def chart_gold_ils(gold_ils: pd.DataFrame, summary: dict) -> Path:
+    fig, ax = plt.subplots(figsize=(9.2, 4.4))
+    base_ils = gold_ils["ils"].iloc[0]
+    base_usd = gold_ils["usd"].iloc[0]
+    ax.plot(gold_ils.index, gold_ils["ils"] / base_ils * 100, color=GOLD, lw=1.7,
+            label="gold in shekels")
+    ax.plot(gold_ils.index, gold_ils["usd"] / base_usd * 100, color=DARK, lw=1.2, ls="--",
+            label="gold in dollars")
+    ax.set_title("Gold in shekels against gold in dollars, both set to 100 in "
+                 f"{month_name_short(gold_ils.index[0])}")
+    ax.set_ylabel("index, first month = 100")
+    ax.legend(loc="upper left", frameon=False, fontsize=9)
+    end_ils = gold_ils["ils"].iloc[-1] / base_ils * 100
+    end_usd = gold_ils["usd"].iloc[-1] / base_usd * 100
+    ax.annotate(f"shekels: {end_ils:,.0f}", xy=(gold_ils.index[-1], end_ils), xytext=(8, -2),
+                textcoords="offset points", fontsize=9, color=GOLD, va="center")
+    ax.annotate(f"dollars: {end_usd:,.0f}", xy=(gold_ils.index[-1], end_usd), xytext=(8, 2),
+                textcoords="offset points", fontsize=9, color=DARK, va="center")
+    ax.set_xlim(gold_ils.index[0], gold_ils.index[-1] + pd.Timedelta(days=900))
+    ax.margins(y=0.08)
+    path = CHARTS / "chart_12_gold_ils.png"
+    fig.tight_layout()
+    fig.savefig(path, bbox_inches="tight")
+    plt.close(fig)
+    return path
+
+
 # --------------------------------------------------------------------------- #
 def main() -> None:
     ap = argparse.ArgumentParser(description="Gold price history analysis and 2027-2030 scenarios")
@@ -867,14 +1001,16 @@ def main() -> None:
 
     CHARTS.mkdir(parents=True, exist_ok=True)
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    if args.download or not (GOLD_CSV.exists() and CPI_CSV.exists() and SP500_CSV.exists()):
+    needed = (GOLD_CSV, CPI_CSV, SP500_CSV, ILS_CSV)
+    if args.download or not all(p.exists() for p in needed):
         download_data()
 
     monthly = load_gold()
     cpi = load_cpi()
     sp = load_sp500()
+    fx = load_usd_ils() if ILS_CSV.exists() else None
     annual = annual_table(monthly)
-    summary = build_summary(monthly, cpi, sp)
+    summary = build_summary(monthly, cpi, sp, fx)
 
     chart_long_run(monthly)
     chart_annual_returns(annual)
@@ -887,6 +1023,8 @@ def main() -> None:
     chart_fan(summary, monthly)
     chart_real_vs_nominal(monthly, cpi)
     chart_vs_sp500(monthly, sp)
+    if fx is not None:
+        chart_gold_ils(gold_in_ils(monthly, fx), summary)
 
     annual.to_csv(OUTPUT / "annual_table.csv", float_format="%.2f")
     pd.DataFrame(summary["seasonality"]).to_csv(OUTPUT / "seasonality.csv", index=False)
@@ -902,6 +1040,9 @@ def main() -> None:
     for k, v in summary["scenarios"].items():
         print(k, v["assumption_annual_return_pct"], v["path"], v["total_change_pct_2030"])
     print("vs sp500:", summary["vs_sp500"])
+    if summary.get("gold_in_ils"):
+        ils = summary["gold_in_ils"]
+        print("gold in ILS:", ils["window"], ils["gold_ils_cagr_pct"], "vs USD", ils["gold_usd_cagr_pct"])
     print("charts ->", CHARTS)
 
 
