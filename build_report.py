@@ -612,9 +612,9 @@ daily reference rates: shekels per euro divided by dollars per euro, averaged to
 {usd(ils["gold_usd_last"])} or {ils_price(ils["gold_ils_last"])}. Over the whole window that is a gain of
 {ils["gold_usd_total_pct"]:,.0f}% in dollars and {ils["gold_ils_total_pct"]:,.0f}% in shekels, or
 {plain(ils["gold_usd_cagr_pct"], 1)} a year against {plain(ils["gold_ils_cagr_pct"], 1)}. The difference
-is the exchange rate. The shekel went from {ils["usd_ils_first"]} to {ils["usd_ils_last"]} per dollar over
-the window, {plain(abs(ils["usd_ils_change_pct"]), 1)}% stronger, and a stronger shekel lowers the local
-price of anything quoted in dollars.</p>
+is the exchange rate. Over the window the dollar fell {plain(abs(ils["usd_ils_change_pct"]), 1)} against the
+shekel, from {ils["usd_ils_first"]} to {ils["usd_ils_last"]}, and a weaker dollar lowers the local price of
+anything quoted in dollars.</p>
 <p>The recent numbers move the same way. In {ytd["year"]} the price is {signed(ils["ytd_usd_pct"])} in
 dollars and {signed(ils["ytd_ils_pct"])} in shekels. The February 2026 peak was
 {ils_price(ils["gold_ils_peak"]["price"])}, and the price now sits
