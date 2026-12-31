@@ -58,7 +58,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.9pt; background:
   <h1>Gold, 1971&ndash;2026<br>What the record shows, and what a 2027&ndash;2030 range can honestly be</h1>
   <div class="rule"></div>
   <p class="sub">Monthly gold prices in US dollars per troy ounce, deflated where it matters,
-  compared with equities, and pushed four years forward as a range rather than a prediction.</p>
+  compared with equities, and carried four years forward as a range.</p>
   <dl>
     <dt>Series</dt><dd>Gold, monthly average, 1833-01-31 to 2026-11-30</dd>
     <dt>Statistics start</dt><dd>January 1971, when the dollar left the gold standard</dd>
@@ -85,8 +85,9 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.9pt; background:
     <li>Gold is 26.1% below its February 2026
     peak in today's money, and 30.9% above the 1980 peak restated
     in today's money.</li>
-    <li>Four years out, the honest answer is a range: $2,879 to $8,817 in 2030,
-    with a median of $4,825. The width is the finding, not the midpoint.</li>
+    <li>Four years out, the answer is a range: $2,879 to $8,817 in 2030,
+    with a median of $4,825. The median is one point inside that range; the
+    range is the part that describes the risk.</li>
   </ul>
 </div>
 
@@ -104,10 +105,12 @@ observations. It comes from the Datahub gold-prices dataset, which takes 1833 to
 Green's historical table and 1960 onward from the World Bank <i>Commodity Markets</i> publication known
 as the Pink Sheet. The file is kept in the project as <code>data/monthly_gold_usd.csv</code> so that every
 number here can be recomputed.</p>
-<p>Two supporting series are used. The US consumer price index (CPIAUCSL) from FRED, monthly from 1947,
+<p>Three supporting series are used. The US consumer price index (CPIAUCSL) from FRED, monthly from 1947,
 converts nominal prices into real ones. The monthly S&amp;P 500 series from Robert Shiller, distributed
 through Datahub, provides prices, trailing dividends and a price index of its own, and is used only for
-the comparison in section 7. Both are cached in <code>data/</code>.</p>
+the comparison in section 7. A third supporting file holds the dollar against the Israeli shekel,
+averaged to a monthly figure from the European Central Bank's daily reference rates; it is used only in
+the appendix. All of them are cached in <code>data/</code>.</p>
 <p>The statistics begin in January 1971. In August that year the dollar stopped being convertible into
 gold and a free market took over; before that the price was administered and sat between roughly $20 and
 $35 for decades. A volatility or growth figure that includes those years describes a fixed-price regime,
@@ -126,9 +129,9 @@ sentence about the present is a November sentence.
 <h2>2. The long run, 1971 to today</h2>
 <figure><img src="../charts/chart_01_long_run.png" alt="chart_01_long_run.png"><figcaption>Figure 1: Monthly average price on a logarithmic scale, where equal vertical distances are equal percentage changes.</figcaption></figure>
 <p>The trend is up, but it has never been a straight line. Three large advances, 1971 to 1980,
-2001 to 2011 and 2019 to 2026, are separated by long flat or falling stretches. Reading the chart
-quickly shows a climb; measuring the distance between the advances shows that the entry date decides
-the result.</p>
+2001 to 2011 and 2019 to 2026, are separated by long flat or falling stretches. The chart looks like a
+climb at first glance. The distance between the three advances is what decides the result, and that
+distance depends on the entry date.</p>
 <table>
 <thead><tr><th>Window ending November 2026</th><th class="num">Nominal CAGR</th><th class="num">Real CAGR</th></tr></thead>
 <tbody><tr><td>5 years</td><td class="num">+15.96%</td><td class="num">&mdash;</td></tr><tr><td>10 years</td><td class="num">+11.93%</td><td class="num">+8.28%</td></tr><tr><td>20 years</td><td class="num">+9.45%</td><td class="num">+6.68%</td></tr><tr><td>30 years</td><td class="num">+8.02%</td><td class="num">+5.34%</td></tr><tr><td>40 years</td><td class="num">+5.82%</td><td class="num">&mdash;</td></tr><tr><td>55 years (50 real)</td><td class="num">+8.50%</td><td class="num">+3.30%</td></tr></tbody>
@@ -178,17 +181,18 @@ deviation of annual returns is 26.2%. That is a wider spread than a broad equity
 and it is the reason position size matters more than the entry point for most holders.</p>
 <p>The deepest fall was -62.1%, from $675 in
 January 1980 to $256 in July 1999.
-Depth is only half of the cost; the other half is the wait.</p>
+The depth understates the cost. What it leaves out is the time back to the peak, which the next table
+gives in full.</p>
 <table>
 <thead><tr><th>Peak</th><th class="num">Price</th><th>Trough</th><th class="num">Price</th><th class="num">Depth</th><th class="num">Months down</th><th>Back to the peak</th><th class="num">Total wait (years)</th></tr></thead>
 <tbody><tr><td>January 1980</td><td class="num">$675</td><td>July 1999</td><td class="num">$256</td><td class="num">-62.1%</td><td class="num">234</td><td>May 2006</td><td class="num">26.3</td></tr><tr><td>December 1974</td><td class="num">$184</td><td>August 1976</td><td class="num">$110</td><td class="num">-40.2%</td><td class="num">20</td><td>March 1978</td><td class="num">3.2</td></tr><tr><td>September 2011</td><td class="num">$1,772</td><td>December 2015</td><td class="num">$1,076</td><td class="num">-39.3%</td><td class="num">51</td><td>July 2020</td><td class="num">8.8</td></tr></tbody>
 </table>
 <p class="meta">Episodes of roughly 40% or more in the nominal series. The 2026 decline is not in this table
 because it has not recovered yet.</p>
-<p>The three episodes answer the question a buyer actually asks. A buyer at the December 1974 peak lost
-40% and was even again in 3.2 years. A buyer at the September 2011 peak lost 39% and waited 8.8 years.
-A buyer at the January 1980 peak lost 62% and waited 26.3 years. Buying at a
-peak is not always a disaster, but the timing cost is real and it can be measured.</p>
+<p>The three episodes answer the question a buyer asks before buying. A buyer at the December 1974 peak
+lost 40% and was even again in 3.2 years. A buyer at the September 2011 peak lost 39% and waited 8.8
+years. A buyer at the January 1980 peak lost 62% and waited 26.3 years. All
+three recovered. The wait that came first ranged from three years to twenty-six.</p>
 <h3>What happened after a fall of 20% or more</h3>
 <p>At today's level the practical question is what follows a large drawdown. In the 401
 months since 1971 when gold sat at least 20% below its peak, the next twelve months returned a median of
@@ -196,9 +200,11 @@ months since 1971 when gold sat at least 20% below its peak, the next twelve mon
 positive, the tenth percentile was -13.7% and the ninetieth
 +24.3%. The worst case was -33.9%, the best
 +91.6%.</p>
-<p>A large fall is neither a buy signal nor a sell signal; it is a description of a state followed by a
-very wide distribution. Those months also overlap heavily, since each one shares eleven of its next twelve
-months with the month before it, so they cannot be read as 401 independent trials.</p>
+<p>A large fall says where the price sits, and nothing about what follows. The outcomes above cover the
+whole range from a further 33.9% to a gain of
+91.6%. Those months also overlap heavily, since each one shares eleven of its
+next twelve months with the month before it, so they cannot be read as 401 independent
+trials.</p>
 
 <h2>5. Real terms: what inflation does to the story</h2>
 <figure><img src="../charts/chart_10_real_terms.png" alt="chart_10_real_terms.png"><figcaption>Figure 5: Nominal and inflation-adjusted price on a log scale (top), and the real drawdown (bottom).</figcaption></figure>
@@ -206,8 +212,8 @@ months with the month before it, so they cannot be read as 401 independent trial
 which is 30.9% more than the January 1980 peak of
 $2,918 and 26.1% below the
 February 2026 peak of $5,169. The two
-charts look different because they answer different questions, and the real one is the harder and more
-useful of the two.</p>
+charts look different because they answer different questions. The real series is the more useful of the
+two, and the less encouraging.</p>
 <p>The real record is unkind to the 1980 buyer. From January 1980 to
 April 2001 the real price fell 83.0%, and it did
 not regain that level until February 2025, 541 months
@@ -217,9 +223,9 @@ its purchasing power and took 45 years to come back.</p>
 and it does so with a standard deviation of 23.3%. Cumulative US inflation from the end
 of 1971 to November 2026 was 720%, an average of
 3.51% a year, and the correlation between the annual gold return and
-that year's inflation is +0.27%. The link exists but it is
-weak and it is contemporaneous, not a mechanism: 1981 is the clean example, when inflation was high and
-gold fell 30.0% in real terms.</p>
+that year's inflation is +0.27%. The link is weak and it
+is contemporaneous. 1981 is the clearest counter-example: inflation was high and gold fell
+30.0% in real terms.</p>
 
 <h2>6. Seasonality</h2>
 <figure><img src="../charts/chart_08_seasonality.png" alt="chart_08_seasonality.png"><figcaption>Figure 6: Average and median return by calendar month, 1971 to 2026.</figcaption></figure>
@@ -230,11 +236,11 @@ weakest median, at -0.58%.</p>
 <thead><tr><th>Month</th><th class="num">Average</th><th class="num">Median</th><th class="num">Years up</th><th class="num">Std. deviation</th><th class="num">Years</th></tr></thead>
 <tbody><tr><td>January</td><td class="num">+2.80%</td><td class="num">+1.56%</td><td class="num">66%</td><td class="num">8.0%</td><td class="num">55</td></tr><tr><td>February</td><td class="num">+1.49%</td><td class="num">+1.01%</td><td class="num">54%</td><td class="num">4.7%</td><td class="num">56</td></tr><tr><td>March</td><td class="num">+0.02%</td><td class="num">+0.15%</td><td class="num">50%</td><td class="num">5.1%</td><td class="num">56</td></tr><tr><td>April</td><td class="num">+0.48%</td><td class="num">-0.58%</td><td class="num">45%</td><td class="num">3.9%</td><td class="num">56</td></tr><tr><td>May</td><td class="num">+0.64%</td><td class="num">-0.34%</td><td class="num">39%</td><td class="num">4.2%</td><td class="num">56</td></tr><tr><td>June</td><td class="num">+0.20%</td><td class="num">+0.00%</td><td class="num">46%</td><td class="num">5.0%</td><td class="num">56</td></tr><tr><td>July</td><td class="num">+0.10%</td><td class="num">+0.00%</td><td class="num">48%</td><td class="num">4.0%</td><td class="num">56</td></tr><tr><td>August</td><td class="num">+1.11%</td><td class="num">+0.80%</td><td class="num">57%</td><td class="num">4.4%</td><td class="num">56</td></tr><tr><td>September</td><td class="num">+1.33%</td><td class="num">-0.08%</td><td class="num">48%</td><td class="num">5.3%</td><td class="num">56</td></tr><tr><td>October</td><td class="num">+0.98%</td><td class="num">+0.00%</td><td class="num">48%</td><td class="num">4.1%</td><td class="num">56</td></tr><tr><td>November</td><td class="num">-0.07%</td><td class="num">-0.34%</td><td class="num">46%</td><td class="num">4.6%</td><td class="num">56</td></tr><tr><td>December</td><td class="num">+0.64%</td><td class="num">+0.32%</td><td class="num">51%</td><td class="num">4.5%</td><td class="num">55</td></tr></tbody>
 </table>
-<p>This table is the weakest result in the report, and it is worth saying why. With roughly 55 observations
+<p>This is the weakest result in the report. With roughly 55 observations
 per month, the gap between the best and worst month is small next to a standard deviation that runs between
 3.9 and 8.0 points inside each month. Add that the pattern would collapse on a single change of regime,
-holiday, or settlement cycle, and the honest reading is that the seasonality describes the past and does
-not forecast anything.</p>
+holiday, or settlement cycle, and the seasonality ends up describing the past without forecasting
+anything.</p>
 
 <h2>7. Gold against the S&amp;P 500</h2>
 <figure><img src="../charts/chart_11_gold_vs_sp500.png" alt="chart_11_gold_vs_sp500.png"><figcaption>Figure 7: Growth of one dollar in gold and in the S&amp;P 500 with dividends reinvested, December 1971 to November 2026.</figcaption></figure>
@@ -250,10 +256,9 @@ its worst calendar year was -27.5% against
 -39.2% for the index, its volatility was higher
 (26.2% against 16.8%), and the correlation between
 the two annual series is -0.17%.</p>
-<p>That last number is the only argument for holding both. Gold beat the index in
-44% of the 54 years, so it is not a better
-asset; it is a different one, and the diversification comes from the low correlation rather than from the
-return.</p>
+<p>The correlation is the reason to hold both. Gold beat the index in
+44% of the 54 years, so on return it is the
+weaker of the two. What it adds is a series that moves on its own.</p>
 
 <h2>8. The large moves</h2>
 <p>The numbers in this section are history. The explanations attached to them are the reading most
@@ -302,12 +307,11 @@ September 1980.</p>
 </table>
 <p>Three of those percentiles become the scenarios: the 25th for the conservative case, the 50th for the
 base case, the 75th for the optimistic one. The 10th and 90th form the outer band in the fan chart. The
-percentiles were chosen because they are stated in advance and because they say something about
-probability, not because they look plausible.</p>
+percentiles are fixed in advance, so the scenarios cannot be tuned to look plausible.</p>
 <figure><img src="../charts/chart_04_4y_distribution.png" alt="chart_04_4y_distribution.png"><figcaption>Figure 9: Distribution of the annualised four-year returns, 1971 to 2026.</figcaption></figure>
-<p>The honest way to read this distribution is that about half of the historical four-year windows ended
-in a loss or below 6% a year, and about a quarter exceeded 16% a year. Any single number outside those
-bounds needs a reason, and there is no reason in the data to prefer one.</p>
+<p>About half of the historical four-year windows ended in a loss or below 6% a year, and about a quarter
+exceeded 16% a year. A single number outside those bounds would need a reason behind it, and the data
+offers none.</p>
 
 <h2>10. Scenarios for 2027 to 2030</h2>
 <table>
@@ -321,7 +325,8 @@ average. These are scenarios, not forecasts.</p>
 <li><b>Conservative, -1.1% a year,
 $3,652 in 2030.</b> The correction continues or turns into the long
 settling that followed 1980 and 2011. Real rates stay positive, dollar strength holds, and the
-geopolitical bid fades. This is not a crash scenario; it is the ordinary behaviour after a large peak.</li>
+geopolitical bid fades. The paths after 1980 and after 2011 look like this one: the ordinary behaviour
+after a large peak.</li>
 <li><b>Base, +6.0% a year,
 $4,825 in 2030.</b> Gold returns to its historical median over four years,
 giving back part of the current fall and then compounding at a moderate pace, with inflation and real
@@ -336,14 +341,15 @@ buying, persistent deficits, a weaker dollar and wider demand for reserves outsi
 <tbody><tr><td class="num">2027</td><td class="num">$3,560</td><td class="num">$3,778</td><td class="num">$4,050</td><td class="num">$4,446</td><td class="num">$4,709</td></tr><tr><td class="num">2028</td><td class="num">$3,317</td><td class="num">$3,736</td><td class="num">$4,294</td><td class="num">$5,173</td><td class="num">$5,804</td></tr><tr><td class="num">2029</td><td class="num">$3,090</td><td class="num">$3,694</td><td class="num">$4,551</td><td class="num">$6,020</td><td class="num">$7,154</td></tr><tr><td class="num">2030</td><td class="num">$2,879</td><td class="num">$3,652</td><td class="num">$4,825</td><td class="num">$7,004</td><td class="num">$8,817</td></tr></tbody>
 </table>
 <p>The upper and lower bounds are wider than the three scenarios and they say more: the 10th percentile
-puts 2030 at $2,879 and the 90th at $8,817, a spread of roughly three to one. A
-range that wide is not a weakness of the analysis, it is the finding. Gold in 2030 depends on monetary
-policy and on the demand for reserves, and neither is forecastable from a price series.</p>
+puts 2030 at $2,879 and the 90th at $8,817, a spread of roughly three to one. That
+spread is the answer the data supports. Gold in 2030 depends on monetary policy and on the demand for
+reserves, and neither is forecastable from a price series.</p>
 
 <h2>11. Limits of the analysis</h2>
 <ul>
-<li><b>There is no forecast here.</b> The scenarios are a historical frequency table projected forward,
-and the single number that would make them a forecast is exactly the number nobody has.</li>
+<li><b>There is no forecast here.</b> The scenarios are a historical frequency table projected forward.
+Turning them into a forecast would take a view on monetary policy and reserve demand, and no such view
+is offered.</li>
 <li><b>The windows overlap.</b> 623 windows are not 623 independent trials; each
 shares 47 of its 48 months with the next. The percentiles describe one history, not a sample, and no
 confidence interval should be computed from them.</li>
@@ -363,7 +369,7 @@ returns are lower than every figure in this report.</li>
 </ul>
 
 <h2>12. The project</h2>
-<p>Two Python files do the work. <code>gold_analysis.py</code> computes every statistic, writes the eleven
+<p>Two Python files do the work. <code>gold_analysis.py</code> computes every statistic, writes the twelve
 charts and stores the results in <code>output/summary.json</code>; <code>build_report.py</code> turns that
 JSON into this document.</p>
 <pre>gold-project/
@@ -375,8 +381,9 @@ JSON into this document.</p>
 ├── data/
 │   ├── monthly_gold_usd.csv  gold, 1833-01 .. 2026-11
 │   ├── cpi_us_cpiu.csv       US CPI, 1947-01 .. 2026-11
+│   ├── usd_ils_ecb.csv       USD/ILS monthly, 2000-01 .. 2026-12
 │   └── sp500_shiller.csv     S&amp;P 500 monthly, 1871-01 .. 2026-12
-├── charts/                   11 PNG charts, English labels
+├── charts/                   12 PNG charts, English labels
 ├── output/
 │   ├── summary.json          every figure used here
 │   ├── annual_table.csv
@@ -393,6 +400,33 @@ python -m pytest tests -q            # runs the unit tests</pre>
 carry English labels because matplotlib does not shape Arabic script; the report itself is set in a
 serif face with tabular figures in the tables.</p>
 
+<h2>Appendix. Gold in shekels</h2>
+<p>Someone who saves in shekels does not spend dollars, so the dollar series is not the whole picture.
+This appendix prices the same monthly gold series in Israeli shekels, using the European Central Bank's
+daily reference rates: shekels per euro divided by dollars per euro, averaged to a month and cached as
+<code>data/usd_ils_ecb.csv</code>. The euro rates begin in January 2000, so this appendix covers
+26.8 years and not the 55 years used in the rest of the report.</p>
+<figure><img src="../charts/chart_12_gold_ils.png" alt="chart_12_gold_ils.png"><figcaption>Figure 12: Gold priced in shekels and in dollars, both indexed to 100 in January 2000.</figcaption></figure>
+<p>In January 2000 an ounce cost $284 or
+ILS 1,162. In November 2026 it cost
+$3,821 or ILS 12,397. Over the whole window that is a gain of
+1,245% in dollars and 967% in shekels, or
+10.2% a year against 9.2%. The difference
+is the exchange rate. The shekel went from 4.092 to 3.244 per dollar over
+the window, 20.7%% stronger, and a stronger shekel lowers the local
+price of anything quoted in dollars.</p>
+<p>The recent numbers move the same way. In 2026 the price is -11.3% in
+dollars and -10.5% in shekels. The February 2026 peak was
+ILS 15,582, and the price now sits
+20.4% below it. Within this window the deepest fall in shekels was
+39.4%, from
+September 2012 to
+December 2015.</p>
+<p class="meta">Two limits on this appendix. The window starts in January 2000, close to the lowest gold
+price in the modern record, so the growth rates here are higher than the long-run figures in section 2.
+And the rate used is the central bank mid rate: a buyer changing money at a bank or an exchange pays a
+spread of a percent or two, and physical gold carries a premium over the quoted price.</p>
+
 <h2>Sources</h2>
 <ul class="src">
   <li>Datahub, Gold Prices, monthly series 1833 to 2026
@@ -403,6 +437,9 @@ serif face with tabular figures in the tables.</p>
       <span class="url">https://fred.stlouisfed.org/series/CPIAUCSL</span></li>
   <li>Datahub, S&amp;P 500 (Robert Shiller monthly data)
       <span class="url">https://github.com/datasets/s-and-p-500</span></li>
+  <li>European Central Bank, euro reference rates for the Israeli shekel and the US dollar
+      (EXR.D.ILS.EUR.SP00.A, EXR.D.USD.EUR.SP00.A), used in the appendix
+      <span class="url">https://data.ecb.europa.eu</span></li>
   <li>Macrotrends, Gold Prices 100 Year Historical Chart, source of the 31 December 2026 price
       and the intraday high
       <span class="url">https://www.macrotrends.net/1333/historical-gold-prices-100-year-chart</span></li>
