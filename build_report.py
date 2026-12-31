@@ -49,6 +49,10 @@ def fmt_measure(value: float, key: str) -> str:
     return f"{value:.2f}%" if key.startswith("share") else f"{value:+.2f}%"
 
 
+def ils_price(value: float) -> str:
+    return f"ILS {value:,.0f}"
+
+
 def plain(value: float, dec: int = 1) -> str:
     return f"{value:.{dec}f}%"
 
@@ -128,6 +132,7 @@ def build_html() -> str:
     band = s["tail_band_2030_usd"]
     fan = s["scenario_fan_usd"]
     sp = s["vs_sp500"]
+    ils = s.get("gold_in_ils") or {}
     base = s["base_price_usd_oz"]
     first = s["coverage"]["first_month"][:4]
     seas = s["seasonality"]
@@ -243,7 +248,7 @@ def build_html() -> str:
   <h1>Gold, 1971&ndash;2026<br>What the record shows, and what a 2027&ndash;2030 range can honestly be</h1>
   <div class="rule"></div>
   <p class="sub">Monthly gold prices in US dollars per troy ounce, deflated where it matters,
-  compared with equities, and pushed four years forward as a range rather than a prediction.</p>
+  compared with equities, and carried four years forward as a range.</p>
   <dl>
     <dt>Series</dt><dd>Gold, monthly average, {s["coverage"]["first_month"]} to {s["coverage"]["last_month"]}</dd>
     <dt>Statistics start</dt><dd>January 1971, when the dollar left the gold standard</dd>
@@ -270,8 +275,9 @@ def build_html() -> str:
     <li>Gold is {plain(abs(rt["real_vs_real_peak_pct"]))} below its {month_name(rt["real_peak"]["month"])}
     peak in today's money, and {plain(rt["real_now_vs_1980_real_peak_pct"])} above the 1980 peak restated
     in today's money.</li>
-    <li>Four years out, the honest answer is a range: {usd(band["p10"])} to {usd(band["p90"])} in 2030,
-    with a median of {usd(sc["base"]["path"]["2030"])}. The width is the finding, not the midpoint.</li>
+    <li>Four years out, the answer is a range: {usd(band["p10"])} to {usd(band["p90"])} in 2030,
+    with a median of {usd(sc["base"]["path"]["2030"])}. The median is one point inside that range; the
+    range is the part that describes the risk.</li>
   </ul>
 </div>
 
@@ -289,10 +295,12 @@ observations. It comes from the Datahub gold-prices dataset, which takes 1833 to
 Green's historical table and 1960 onward from the World Bank <i>Commodity Markets</i> publication known
 as the Pink Sheet. The file is kept in the project as <code>data/monthly_gold_usd.csv</code> so that every
 number here can be recomputed.</p>
-<p>Two supporting series are used. The US consumer price index (CPIAUCSL) from FRED, monthly from 1947,
+<p>Three supporting series are used. The US consumer price index (CPIAUCSL) from FRED, monthly from 1947,
 converts nominal prices into real ones. The monthly S&amp;P 500 series from Robert Shiller, distributed
 through Datahub, provides prices, trailing dividends and a price index of its own, and is used only for
-the comparison in section 7. Both are cached in <code>data/</code>.</p>
+the comparison in section 7. A third supporting file holds the dollar against the Israeli shekel,
+averaged to a monthly figure from the European Central Bank's daily reference rates; it is used only in
+the appendix. All of them are cached in <code>data/</code>.</p>
 <p>The statistics begin in January 1971. In August that year the dollar stopped being convertible into
 gold and a free market took over; before that the price was administered and sat between roughly $20 and
 $35 for decades. A volatility or growth figure that includes those years describes a fixed-price regime,
@@ -313,9 +321,9 @@ sentence about the present is a November sentence.
         "Monthly average price on a logarithmic scale, where equal vertical distances are equal "
         "percentage changes.")}
 <p>The trend is up, but it has never been a straight line. Three large advances, 1971 to 1980,
-2001 to 2011 and 2019 to 2026, are separated by long flat or falling stretches. Reading the chart
-quickly shows a climb; measuring the distance between the advances shows that the entry date decides
-the result.</p>
+2001 to 2011 and 2019 to 2026, are separated by long flat or falling stretches. The chart looks like a
+climb at first glance. The distance between the three advances is what decides the result, and that
+distance depends on the entry date.</p>
 <table>
 <thead><tr><th>Window ending {month_name(s["coverage"]["last_month"])}</th><th class="num">Nominal CAGR</th><th class="num">Real CAGR</th></tr></thead>
 <tbody>{cagr_rows}</tbody>
@@ -366,17 +374,18 @@ deviation of annual returns is {plain(st["stdev"], 1)}. That is a wider spread t
 and it is the reason position size matters more than the entry point for most holders.</p>
 <p>The deepest fall was {plain(dd["max_drawdown_pct"])}, from {usd(dd["peak_price"])} in
 {month_name(dd["peak_date"][:7])} to {usd(dd["trough_price"])} in {month_name(dd["trough_date"][:7])}.
-Depth is only half of the cost; the other half is the wait.</p>
+The depth understates the cost. What it leaves out is the time back to the peak, which the next table
+gives in full.</p>
 <table>
 <thead><tr><th>Peak</th><th class="num">Price</th><th>Trough</th><th class="num">Price</th><th class="num">Depth</th><th class="num">Months down</th><th>Back to the peak</th><th class="num">Total wait (years)</th></tr></thead>
 <tbody>{episode_rows}</tbody>
 </table>
-<p class="meta">Episodes at least 40% deep in the nominal series. The 2026 decline is not in this table
+<p class="meta">Episodes of roughly 40% or more in the nominal series. The 2026 decline is not in this table
 because it has not recovered yet.</p>
-<p>The three episodes answer the question a buyer actually asks. A buyer at the December 1974 peak lost
-40% and was even again in 3.2 years. A buyer at the September 2011 peak lost 39% and waited 8.8 years.
-A buyer at the January 1980 peak lost 62% and waited {rep["months_total"] / 12:.1f} years. Buying at a
-peak is not always a disaster, but the timing cost is real and it can be measured.</p>
+<p>The three episodes answer the question a buyer asks before buying. A buyer at the December 1974 peak
+lost 40% and was even again in 3.2 years. A buyer at the September 2011 peak lost 39% and waited 8.8
+years. A buyer at the January 1980 peak lost 62% and waited {rep["months_total"] / 12:.1f} years. All
+three recovered. The wait that came first ranged from three years to twenty-six.</p>
 <h3>What happened after a fall of 20% or more</h3>
 <p>At today's level the practical question is what follows a large drawdown. In the {add["months_in_state"]}
 months since 1971 when gold sat at least 20% below its peak, the next twelve months returned a median of
@@ -384,9 +393,11 @@ months since 1971 when gold sat at least 20% below its peak, the next twelve mon
 positive, the tenth percentile was {signed(add["p10_next_12m_pct"], 1)} and the ninetieth
 {signed(add["p90_next_12m_pct"], 1)}. The worst case was {signed(add["worst_next_12m_pct"], 1)}, the best
 {signed(add["best_next_12m_pct"], 1)}.</p>
-<p>A large fall is neither a buy signal nor a sell signal; it is a description of a state followed by a
-very wide distribution. Those months also overlap heavily, since each one shares eleven of its next twelve
-months with the month before it, so they cannot be read as {add["months_in_state"]} independent trials.</p>
+<p>A large fall says where the price sits, and nothing about what follows. The outcomes above cover the
+whole range from a further {plain(abs(add["worst_next_12m_pct"]))} to a gain of
+{plain(add["best_next_12m_pct"])}. Those months also overlap heavily, since each one shares eleven of its
+next twelve months with the month before it, so they cannot be read as {add["months_in_state"]} independent
+trials.</p>
 
 <h2>5. Real terms: what inflation does to the story</h2>
 {figure("chart_10_real_terms.png", 5,
@@ -395,8 +406,8 @@ months with the month before it, so they cannot be read as {add["months_in_state
 which is {plain(rt["real_now_vs_1980_real_peak_pct"])} more than the January 1980 peak of
 {usd(rt["real_1980_peak_in_today_dollars"])} and {plain(abs(rt["real_vs_real_peak_pct"]))} below the
 {month_name(rt["real_peak"]["month"])} peak of {usd(rt["real_peak"]["price_in_today_dollars"])}. The two
-charts look different because they answer different questions, and the real one is the harder and more
-useful of the two.</p>
+charts look different because they answer different questions. The real series is the more useful of the
+two, and the less encouraging.</p>
 <p>The real record is unkind to the 1980 buyer. From {month_name(real_ep["peak_month"])} to
 {month_name(real_ep["trough_month"])} the real price fell {plain(abs(real_ep["depth_pct"]))}, and it did
 not regain that level until {month_name(real_ep["recovery_month"])}, {real_ep["months_total"]} months
@@ -406,9 +417,9 @@ its purchasing power and took {real_ep["months_total"] / 12:.0f} years to come b
 and it does so with a standard deviation of {plain(rst["stdev"], 1)}. Cumulative US inflation from the end
 of 1971 to {month_name(rt["restated_in"])} was {plain(rt["cumulative_inflation_pct"], 0)}, an average of
 {plain(rt["inflation_annual_mean_pct"], 2)} a year, and the correlation between the annual gold return and
-that year's inflation is {signed(rt["correlation_gold_return_vs_inflation"], 2)}. The link exists but it is
-weak and it is contemporaneous, not a mechanism: 1981 is the clean example, when inflation was high and
-gold fell {plain(abs(rst["worst_year"]["pct"]))} in real terms.</p>
+that year's inflation is {signed(rt["correlation_gold_return_vs_inflation"], 2)}. The link is weak and it
+is contemporaneous. 1981 is the clearest counter-example: inflation was high and gold fell
+{plain(abs(rst["worst_year"]["pct"]))} in real terms.</p>
 
 <h2>6. Seasonality</h2>
 {figure("chart_08_seasonality.png", 6, "Average and median return by calendar month, 1971 to 2026.")}
@@ -419,11 +430,11 @@ weakest median, at {signed(worst_median["median_pct"], 2)}.</p>
 <thead><tr><th>Month</th><th class="num">Average</th><th class="num">Median</th><th class="num">Years up</th><th class="num">Std. deviation</th><th class="num">Years</th></tr></thead>
 <tbody>{season_rows}</tbody>
 </table>
-<p>This table is the weakest result in the report, and it is worth saying why. With roughly 55 observations
+<p>This is the weakest result in the report. With roughly 55 observations
 per month, the gap between the best and worst month is small next to a standard deviation that runs between
 3.9 and 8.0 points inside each month. Add that the pattern would collapse on a single change of regime,
-holiday, or settlement cycle, and the honest reading is that the seasonality describes the past and does
-not forecast anything.</p>
+holiday, or settlement cycle, and the seasonality ends up describing the past without forecasting
+anything.</p>
 
 <h2>7. Gold against the S&amp;P 500</h2>
 {figure("chart_11_gold_vs_sp500.png", 7,
@@ -441,10 +452,9 @@ its worst calendar year was {signed(sp["gold_worst_year"]["pct"])} against
 {signed(sp["sp500_worst_year"]["pct"])} for the index, its volatility was higher
 ({plain(sp["gold_stdev_pct"], 1)} against {plain(sp["sp500_stdev_pct"], 1)}), and the correlation between
 the two annual series is {signed(sp["correlation_annual"], 2)}.</p>
-<p>That last number is the only argument for holding both. Gold beat the index in
-{plain(sp["share_years_gold_beat_pct"], 0)} of the {sp["years_compared"]} years, so it is not a better
-asset; it is a different one, and the diversification comes from the low correlation rather than from the
-return.</p>
+<p>The correlation is the reason to hold both. Gold beat the index in
+{plain(sp["share_years_gold_beat_pct"], 0)} of the {sp["years_compared"]} years, so on return it is the
+weaker of the two. What it adds is a series that moves on its own.</p>
 
 <h2>8. The large moves</h2>
 <p>The numbers in this section are history. The explanations attached to them are the reading most
@@ -495,12 +505,11 @@ of which ended lower. The best was {signed(w4["best"]["annualised_pct"])} a year
 </table>
 <p>Three of those percentiles become the scenarios: the 25th for the conservative case, the 50th for the
 base case, the 75th for the optimistic one. The 10th and 90th form the outer band in the fan chart. The
-percentiles were chosen because they are stated in advance and because they say something about
-probability, not because they look plausible.</p>
+percentiles are fixed in advance, so the scenarios cannot be tuned to look plausible.</p>
 {figure("chart_04_4y_distribution.png", 9, "Distribution of the annualised four-year returns, 1971 to 2026.")}
-<p>The honest way to read this distribution is that about half of the historical four-year windows ended
-in a loss or below 6% a year, and about a quarter exceeded 16% a year. Any single number outside those
-bounds needs a reason, and there is no reason in the data to prefer one.</p>
+<p>About half of the historical four-year windows ended in a loss or below 6% a year, and about a quarter
+exceeded 16% a year. A single number outside those bounds would need a reason behind it, and the data
+offers none.</p>
 
 <h2>10. Scenarios for 2027 to 2030</h2>
 <table>
@@ -514,7 +523,8 @@ average. These are scenarios, not forecasts.</p>
 <li><b>Conservative, {signed(sc["conservative"]["assumption_annual_return_pct"], 1)} a year,
 {usd(sc["conservative"]["path"]["2030"])} in 2030.</b> The correction continues or turns into the long
 settling that followed 1980 and 2011. Real rates stay positive, dollar strength holds, and the
-geopolitical bid fades. This is not a crash scenario; it is the ordinary behaviour after a large peak.</li>
+geopolitical bid fades. The paths after 1980 and after 2011 look like this one: the ordinary behaviour
+after a large peak.</li>
 <li><b>Base, {signed(sc["base"]["assumption_annual_return_pct"], 1)} a year,
 {usd(sc["base"]["path"]["2030"])} in 2030.</b> Gold returns to its historical median over four years,
 giving back part of the current fall and then compounding at a moderate pace, with inflation and real
@@ -529,14 +539,15 @@ buying, persistent deficits, a weaker dollar and wider demand for reserves outsi
 <tbody>{fan_rows}</tbody>
 </table>
 <p>The upper and lower bounds are wider than the three scenarios and they say more: the 10th percentile
-puts 2030 at {usd(band["p10"])} and the 90th at {usd(band["p90"])}, a spread of roughly three to one. A
-range that wide is not a weakness of the analysis, it is the finding. Gold in 2030 depends on monetary
-policy and on the demand for reserves, and neither is forecastable from a price series.</p>
+puts 2030 at {usd(band["p10"])} and the 90th at {usd(band["p90"])}, a spread of roughly three to one. That
+spread is the answer the data supports. Gold in 2030 depends on monetary policy and on the demand for
+reserves, and neither is forecastable from a price series.</p>
 
 <h2>11. Limits of the analysis</h2>
 <ul>
-<li><b>There is no forecast here.</b> The scenarios are a historical frequency table projected forward,
-and the single number that would make them a forecast is exactly the number nobody has.</li>
+<li><b>There is no forecast here.</b> The scenarios are a historical frequency table projected forward.
+Turning them into a forecast would take a view on monetary policy and reserve demand, and no such view
+is offered.</li>
 <li><b>The windows overlap.</b> {w4["count"]} windows are not {w4["count"]} independent trials; each
 shares 47 of its 48 months with the next. The percentiles describe one history, not a sample, and no
 confidence interval should be computed from them.</li>
@@ -556,7 +567,7 @@ returns are lower than every figure in this report.</li>
 </ul>
 
 <h2>12. The project</h2>
-<p>Two Python files do the work. <code>gold_analysis.py</code> computes every statistic, writes the eleven
+<p>Two Python files do the work. <code>gold_analysis.py</code> computes every statistic, writes the twelve
 charts and stores the results in <code>output/summary.json</code>; <code>build_report.py</code> turns that
 JSON into this document.</p>
 <pre>gold-project/
@@ -568,8 +579,9 @@ JSON into this document.</p>
 ├── data/
 │   ├── monthly_gold_usd.csv  gold, 1833-01 .. 2026-11
 │   ├── cpi_us_cpiu.csv       US CPI, 1947-01 .. 2026-11
+│   ├── usd_ils_ecb.csv       USD/ILS monthly, 2000-01 .. 2026-12
 │   └── sp500_shiller.csv     S&amp;P 500 monthly, 1871-01 .. 2026-12
-├── charts/                   11 PNG charts, English labels
+├── charts/                   12 PNG charts, English labels
 ├── output/
 │   ├── summary.json          every figure used here
 │   ├── annual_table.csv
@@ -586,6 +598,35 @@ python -m pytest tests -q            # runs the unit tests</pre>
 carry English labels because matplotlib does not shape Arabic script; the report itself is set in a
 serif face with tabular figures in the tables.</p>
 
+<h2>Appendix. Gold in shekels</h2>
+<p>Someone who saves in shekels does not spend dollars, so the dollar series is not the whole picture.
+This appendix prices the same monthly gold series in Israeli shekels, using the European Central Bank's
+daily reference rates: shekels per euro divided by dollars per euro, averaged to a month and cached as
+<code>data/usd_ils_ecb.csv</code>. The euro rates begin in January 2000, so this appendix covers
+{ils["window"]["years"]} years and not the {win["years"] + 1} years used in the rest of the report.</p>
+{figure("chart_12_gold_ils.png", 12,
+        "Gold priced in shekels and in dollars, both indexed to 100 in "
+        + month_name(ils["window"]["first_month"]) + ".")}
+<p>In {month_name(ils["window"]["first_month"])} an ounce cost {usd(ils["gold_usd_first"])} or
+{ils_price(ils["gold_ils_first"])}. In {month_name(ils["window"]["last_month"])} it cost
+{usd(ils["gold_usd_last"])} or {ils_price(ils["gold_ils_last"])}. Over the whole window that is a gain of
+{ils["gold_usd_total_pct"]:,.0f}% in dollars and {ils["gold_ils_total_pct"]:,.0f}% in shekels, or
+{plain(ils["gold_usd_cagr_pct"], 1)} a year against {plain(ils["gold_ils_cagr_pct"], 1)}. The difference
+is the exchange rate. The shekel went from {ils["usd_ils_first"]} to {ils["usd_ils_last"]} per dollar over
+the window, {plain(abs(ils["usd_ils_change_pct"]), 1)}% stronger, and a stronger shekel lowers the local
+price of anything quoted in dollars.</p>
+<p>The recent numbers move the same way. In {ytd["year"]} the price is {signed(ils["ytd_usd_pct"])} in
+dollars and {signed(ils["ytd_ils_pct"])} in shekels. The February 2026 peak was
+{ils_price(ils["gold_ils_peak"]["price"])}, and the price now sits
+{plain(abs(ils["gold_ils_now_vs_peak_pct"]))} below it. Within this window the deepest fall in shekels was
+{plain(abs(ils["gold_ils_max_drawdown"]["max_drawdown_pct"]))}, from
+{month_name(ils["gold_ils_max_drawdown"]["peak_date"][:7])} to
+{month_name(ils["gold_ils_max_drawdown"]["trough_date"][:7])}.</p>
+<p class="meta">Two limits on this appendix. The window starts in January 2000, close to the lowest gold
+price in the modern record, so the growth rates here are higher than the long-run figures in section 2.
+And the rate used is the central bank mid rate: a buyer changing money at a bank or an exchange pays a
+spread of a percent or two, and physical gold carries a premium over the quoted price.</p>
+
 <h2>Sources</h2>
 <ul class="src">
   <li>Datahub, Gold Prices, monthly series 1833 to 2026
@@ -596,6 +637,9 @@ serif face with tabular figures in the tables.</p>
       <span class="url">https://fred.stlouisfed.org/series/CPIAUCSL</span></li>
   <li>Datahub, S&amp;P 500 (Robert Shiller monthly data)
       <span class="url">https://github.com/datasets/s-and-p-500</span></li>
+  <li>European Central Bank, euro reference rates for the Israeli shekel and the US dollar
+      (EXR.D.ILS.EUR.SP00.A, EXR.D.USD.EUR.SP00.A), used in the appendix
+      <span class="url">https://data.ecb.europa.eu</span></li>
   <li>Macrotrends, Gold Prices 100 Year Historical Chart, source of the 31 December {ytd["year"]} price
       and the intraday high
       <span class="url">https://www.macrotrends.net/1333/historical-gold-prices-100-year-chart</span></li>
