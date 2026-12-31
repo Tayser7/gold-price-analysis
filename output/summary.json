@@ -7,7 +7,8 @@
   "sp500_source_url": "https://raw.githubusercontent.com/datasets/s-and-p-500/master/data/data.csv",
   "coverage": {
     "first_month": "1833-01-31",
-    "last_month": "2026-11-30"
+    "last_month": "2026-11-30",
+    "modern_months": 671
   },
   "base_price_usd_oz": 3821.0,
   "base_price_month": "2026-11",
@@ -20,13 +21,26 @@
     "55y": 8.5
   },
   "cagr_since_1971_pct": 8.5,
+  "annual_stats_window": {
+    "first_year": 1972,
+    "last_year": 2025,
+    "years": 54
+  },
+  "current_year_ytd": {
+    "year": 2026,
+    "months": 11,
+    "nominal_pct": -11.3,
+    "real_pct": -14.3,
+    "from_price": 4309.0,
+    "to_price": 3821.0
+  },
   "annual_return_stats_pct": {
-    "mean": 11.18,
+    "mean": 11.5,
     "median": 5.14,
-    "stdev": 25.93,
-    "share_positive_years": 62.5,
-    "share_above_20pct": 28.6,
-    "share_below_minus_10pct": 16.1,
+    "stdev": 26.22,
+    "share_positive_years": 63.0,
+    "share_above_20pct": 29.6,
+    "share_below_minus_10pct": 14.8,
     "best_years": {
       "1979": 118.8,
       "1974": 72.0,
@@ -139,15 +153,19 @@
   },
   "decades": [
     {
-      "decade": "1970s",
-      "avg_price": 132.5,
-      "cagr_pct": 29.53,
+      "decade": "1971-1979",
+      "complete": true,
+      "months": 108,
+      "avg_price": 143.2,
+      "cagr_pct": 32.12,
       "best_year_pct": 118.8,
       "worst_year_pct": -24.5,
-      "real_cagr_pct": 20.23
+      "real_cagr_pct": 22.74
     },
     {
-      "decade": "1980s",
+      "decade": "1980-1989",
+      "complete": true,
+      "months": 120,
       "avg_price": 417.7,
       "cagr_pct": -4.93,
       "best_year_pct": 24.3,
@@ -155,7 +173,9 @@
       "real_cagr_pct": -9.44
     },
     {
-      "decade": "1990s",
+      "decade": "1990-1999",
+      "complete": true,
+      "months": 120,
       "avg_price": 350.9,
       "cagr_pct": -3.67,
       "best_year_pct": 14.3,
@@ -163,7 +183,9 @@
       "real_cagr_pct": -6.36
     },
     {
-      "decade": "2000s",
+      "decade": "2000-2009",
+      "complete": true,
+      "months": 120,
       "avg_price": 522.3,
       "cagr_pct": 14.99,
       "best_year_pct": 39.1,
@@ -171,7 +193,9 @@
       "real_cagr_pct": 12.13
     },
     {
-      "decade": "2010s",
+      "decade": "2010-2019",
+      "complete": true,
+      "months": 120,
       "avg_price": 1347.0,
       "cagr_pct": 2.86,
       "best_year_pct": 18.3,
@@ -179,7 +203,9 @@
       "real_cagr_pct": 1.08
     },
     {
-      "decade": "2020s",
+      "decade": "2020-2026",
+      "complete": false,
+      "months": 83,
       "avg_price": 2489.2,
       "cagr_pct": 14.0,
       "best_year_pct": 62.7,
@@ -293,10 +319,10 @@
       "50y": 3.3
     },
     "real_annual_stats_pct": {
-      "mean": 6.68,
-      "median": 1.64,
-      "stdev": 23.3,
-      "share_positive_years": 54.5,
+      "mean": 7.07,
+      "median": 3.09,
+      "stdev": 23.34,
+      "share_positive_years": 55.6,
       "best_year": {
         "year": 1979,
         "pct": 93.1
@@ -322,27 +348,27 @@
     "correlation_gold_return_vs_inflation": 0.27,
     "real_decades": [
       {
-        "decade": "1970s",
-        "real_cagr_pct": 20.23
+        "decade": "1971-1979",
+        "real_cagr_pct": 22.74
       },
       {
-        "decade": "1980s",
+        "decade": "1980-1989",
         "real_cagr_pct": -9.44
       },
       {
-        "decade": "1990s",
+        "decade": "1990-1999",
         "real_cagr_pct": -6.36
       },
       {
-        "decade": "2000s",
+        "decade": "2000-2009",
         "real_cagr_pct": 12.13
       },
       {
-        "decade": "2010s",
+        "decade": "2010-2019",
         "real_cagr_pct": 1.08
       },
       {
-        "decade": "2020s",
+        "decade": "2020-2026",
         "real_cagr_pct": 9.69
       }
     ]
@@ -468,8 +494,8 @@
     "sp500_real_cagr_pct": 6.92,
     "gold_growth_of_1": 88.9,
     "sp500_growth_of_1": 324.3,
-    "gold_stdev_pct": 26.16,
-    "sp500_stdev_pct": 16.61,
+    "gold_stdev_pct": 26.22,
+    "sp500_stdev_pct": 16.76,
     "gold_worst_year": {
       "year": 2013,
       "pct": -27.5
