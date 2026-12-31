@@ -157,7 +157,6 @@ def _download_usd_ils() -> None:
     import csv as _csv
     import io
     import statistics
-    import tempfile
 
     def _series(url: str) -> dict[str, float]:
         with urllib.request.urlopen(url, timeout=90) as resp:
