@@ -3,11 +3,11 @@
 Monthly gold prices in US dollars per troy ounce from January 1833 to November 2026, with the code
 behind an analysis of long-run returns, drawdowns, seasonality and a four-year range for 2027-2030.
 
-The historical part is measurement. The forward part is a range built from that measurement. There is
-no forecast in here and the code does not try to build one: the useful question about 2030 is not a
-single number but how wide the plausible range is and what each end of it implies.
+The historical section measures what happened. The 2027-2030 section turns those measurements into a
+range and leaves it there: no model, no forecast. For 2030 the data supports a range with a wide spread,
+and the width is what a reader has to work with.
 
-Every figure in the report is computed by `gold_analysis.py` from the three CSVs in `data/` and written
+Every figure in the report is computed by `gold_analysis.py` from the four CSVs in `data/` and written
 to `output/summary.json`. Nothing in the PDF is typed by hand.
 
 ![Gold price, 1971-2026, log scale](charts/chart_01_long_run.png)
@@ -19,10 +19,11 @@ to `output/summary.json`. Nothing in the PDF is typed by hand.
 | Gold, USD/oz, monthly average | [Datahub gold-prices](https://github.com/datasets/gold-prices) | 1833-01 to 2026-11, 2,327 months | the analysis |
 | US CPI-U, all items (`CPIAUCSL`) | [FRED](https://fred.stlouisfed.org/series/CPIAUCSL) | 1947-01 to 2026-11 | deflating to November 2026 dollars |
 | S&P 500, monthly, Shiller | [Datahub s-and-p-500](https://github.com/datasets/s-and-p-500) | 1871-01 to 2026-12 | the comparison in the report |
+| USD/ILS, monthly average | [ECB reference rates](https://data.ecb.europa.eu) (`EXR.D.ILS.EUR.SP00.A` / `EXR.D.USD.EUR.SP00.A`) | 2000-01 to 2026-12 | gold priced in shekels, in the appendix |
 
 The Datahub gold file is itself assembled from two sources: Timothy Green's historical table for
-1833-1959, and the World Bank *Commodity Markets* (Pink Sheet) from 1960 onward. The two halves have
-different characters. Pre-1960 figures are historian-reconstructed reference prices; post-1960 figures are
+1833-1959, and the World Bank *Commodity Markets* (Pink Sheet) from 1960 onward. The two halves are
+not comparable. Pre-1960 figures are historian-reconstructed reference prices; post-1960 figures are
 surveyed market prices. That discontinuity is one reason the statistics start in 1971.
 
 Two numbers in the report come from outside these files: the 31 December 2026 spot price of $3,520 and
@@ -54,7 +55,7 @@ are 40% or deeper nominally. The real-terms series has one much larger: peak Jan
 trough April 2001 at -83%, and the 1980 buyer back to even
 only in February 2025, 541 months later.
 
-**The four-year window is the unit the projection rests on.** For every start month from January 1971 to
+**Four-year windows.** For every start month from January 1971 to
 November 2022, take the annualised return over the following 48 months. That gives 623
 overlapping windows, and their percentiles become the scenario assumptions:
 
@@ -74,14 +75,14 @@ conservative -1.12%/yr, base
 +16.36%/yr. The fan chart uses p10-p90 and p25-p75 as
 bands around the median.
 
-The windows overlap heavily, which is worth stating plainly: 623 windows are not
+The windows overlap heavily: 623 windows are not
 623 independent four-year periods, they are one history described from many starting points.
 Consecutive windows share 47 of their 48 months. That is fine for showing the spread of outcomes a buyer
 could have met, and it is not a sample you can put a confidence interval around.
 
 **Seasonality** is the average and median return by calendar month, with the share of positive months and
 the dispersion inside each month. With about 55 observations per month the differences between months are
-small next to the noise, and the report says so instead of dressing them up as a trading rule.
+small next to the noise, and the report does not present them as a trading rule.
 
 **The S&P 500 comparison** uses Shiller's monthly series with dividends reinvested, real returns computed
 from the CPI column in the same file, and the same complete years on both sides so the volatility figures
@@ -97,7 +98,7 @@ reliable one-year trade.
 
 - Nominal CAGR of 8.5% since 1971, 9.4% over 20 years and 8.0% over 30;
   in real terms 6.7% and 5.3%. The five-year
-  figure of 16.0% is one wave, not a long-run rate.
+  figure of 16.0% measures a single advance; treat it as a short-window number.
 - Average year +11.5%, median year +5.1%: a handful of huge years carry the
   average. In real terms the median year is +3.1%, barely above inflation.
 - Worst nominal drawdown -62% (1980-01 to 1999-07, back
@@ -109,7 +110,7 @@ reliable one-year trade.
   nominal, 4.4% vs 6.9% real, annual volatility
   26.2% vs 16.8%. Gold beat the index in
   44% of 54 years; the correlation between the two
-  is -0.17, which is the reason to hold both rather than one.
+  is -0.17, which is the reason to hold both.
 - The 1970s returned 32.1% a year nominal and 22.7% real; the 1980s
   returned -4.9% nominal and -9.4% real. Ten years of holding gold has
   produced both a large gain and a net loss.
@@ -117,11 +118,21 @@ reliable one-year trade.
   $4,825 base, $7,004 optimistic, with the
   p10-p90 band at $2,879-$8,817.
 
+## Gold in shekels
+
+A buyer who saves in shekels does not spend dollars, so the appendix of the report prices the same series
+in ILS. The exchange rate comes from the ECB reference rates, averaged to a month
+(`data/usd_ils_ecb.csv`); the euro rates begin in January 2000, so this part covers 27 years rather than 55.
+An ounce went from ILS 1,162 in January 2000 to ILS 12,397 in November 2026, 9.2% a year against 10.2% in
+dollars: the shekel strengthened about 21% over the same period, which trims the local return.
+
+![Gold in shekels against gold in dollars](charts/chart_12_gold_ils.png)
+
 ![Gold nominal against inflation-adjusted price](charts/chart_10_real_terms.png)
 
 ## Charts
 
-Eleven figures, generated by `gold_analysis.py` into `charts/`, English labels, sized for print.
+Twelve figures, generated by `gold_analysis.py` into `charts/`, English labels, sized for print.
 
 | File | What it shows |
 | --- | --- |
@@ -136,6 +147,7 @@ Eleven figures, generated by `gold_analysis.py` into `charts/`, English labels, 
 | `chart_09_fan.png` | scenario fan, p10-p90 and p25-p75 |
 | `chart_10_real_terms.png` | nominal vs real price, plus the real drawdown |
 | `chart_11_gold_vs_sp500.png` | growth of $1 in gold and in the S&P 500 |
+| `chart_12_gold_ils.png` | gold in shekels against gold in dollars, indexed to 100 in 2000-01 |
 
 ![Scenario fan, 2027-2030](charts/chart_09_fan.png)
 
@@ -144,14 +156,15 @@ Eleven figures, generated by `gold_analysis.py` into `charts/`, English labels, 
 - `output/summary.json`: every computed figure, keyed by name. The report reads nothing else.
 - `output/annual_table.csv`: one row per year, average price, nominal return, real return.
 - `output/seasonality.csv`: the monthly table.
-- `report/gold_report_en.pdf`: the report, 16 pages, built from `build_report.py`.
+- `output/summary.json` also carries `gold_in_ils`: the shekel series, its returns and its drawdown.
+- `report/gold_report_en.pdf`: the report, 18 pages, built from `build_report.py`.
 
 ## Running it
 
 ```bash
 pip install -r requirements.txt
 python gold_analysis.py              # uses the CSVs already in data/
-python gold_analysis.py --download   # refreshes all three from source first
+python gold_analysis.py --download   # refreshes all four from source first
 python build_report.py               # writes report/gold_report_en.html and .pdf
 python -m pytest tests -q            # runs the unit tests
 ```
