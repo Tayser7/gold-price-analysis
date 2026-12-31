@@ -225,22 +225,35 @@ def _episode(peak_date, peak, trough_date, trough, recovery_date) -> dict:
 
 
 def decade_returns(monthly: pd.Series, real: pd.Series | None = None) -> pd.DataFrame:
-    """CAGR and extremes per calendar decade (modern era only)."""
+    """CAGR and extremes per calendar decade, nominal and real on the same window.
+
+    The first decade starts at MODERN_START, not 1970: the fixed-price months
+    before August 1971 belong to a different regime. Both series are cut with
+    the same date bounds so the nominal and real figures describe the same
+    months, and the CAGR is divided by the actual length of that window.
+    """
     rows = []
+    last = monthly.index[-1]
     for start in range(1970, 2030, 10):
-        w = monthly[(monthly.index.year >= start) & (monthly.index.year <= start + 9)]
+        lo = max(start, MODERN_START)
+        lo_ts = pd.Timestamp(f"{lo}-01-01")
+        hi_ts = min(pd.Timestamp(f"{start + 9}-12-31"), last)
+        w = monthly[(monthly.index >= lo_ts) & (monthly.index <= hi_ts)]
         if len(w) < 24:
             continue
         yrs = (w.index[-1] - w.index[0]).days / 365.25
+        year_ends = w.groupby(w.index.year).last().pct_change()
         row = {
-            "decade": f"{start}s",
+            "decade": f"{lo}-{int(w.index[-1].year)}",
+            "complete": bool(w.index[-1].year == start + 9),
+            "months": int(len(w)),
             "avg_price": round(float(w.mean()), 1),
             "cagr_pct": round(((w.iloc[-1] / w.iloc[0]) ** (1 / yrs) - 1) * 100, 2),
-            "best_year_pct": round(float(w.groupby(w.index.year).last().pct_change().max() * 100), 1),
-            "worst_year_pct": round(float(w.groupby(w.index.year).last().pct_change().min() * 100), 1),
+            "best_year_pct": round(float(year_ends.max() * 100), 1),
+            "worst_year_pct": round(float(year_ends.min() * 100), 1),
         }
         if real is not None:
-            rw = real[(real.index.year >= start) & (real.index.year <= start + 9)]
+            rw = real[(real.index >= lo_ts) & (real.index <= hi_ts)]
             row["real_cagr_pct"] = round(((rw.iloc[-1] / rw.iloc[0]) ** (1 / yrs) - 1) * 100, 2)
         rows.append(row)
     return pd.DataFrame(rows)
@@ -263,6 +276,13 @@ def rolling_4y_returns(monthly: pd.Series) -> pd.Series:
     """Annualised return of every overlapping 48-month window, by start month."""
     m = monthly[monthly.index.year >= MODERN_START]
     return ((m.shift(-48) / m) ** (1 / 4) - 1) * 100
+
+
+def complete_years(monthly: pd.Series, start: int = MODERN_START) -> list[int]:
+    """Years with all twelve months present, excluding the year still running."""
+    counts = monthly.groupby(monthly.index.year).count()
+    last_year = int(monthly.index[-1].year)
+    return [int(y) for y, n in counts.items() if n == 12 and start <= y < last_year]
 
 
 def annual_returns(monthly: pd.Series) -> pd.Series:
@@ -315,7 +335,7 @@ def seasonality(monthly: pd.Series) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def sp500_stats(sp: pd.DataFrame, gold: pd.Series) -> dict:
+def sp500_stats(sp: pd.DataFrame, gold: pd.Series, cpi: pd.Series) -> dict:
     """Gold against the S&P 500 total return over the same window."""
     end = gold.index[-1]
     start = pd.Timestamp("1971-12-31")
@@ -327,7 +347,7 @@ def sp500_stats(sp: pd.DataFrame, gold: pd.Series) -> dict:
     s_cagr = ((s["growth"].iloc[-1] / s["growth"].iloc[0]) ** (1 / yrs) - 1) * 100
 
     # Real versions use each series' own CPI so the comparison stays honest.
-    g_real = deflate(g, load_cpi())
+    g_real = deflate(g, cpi)
     s_real_growth = deflate(s["growth"], s["cpi"])
     g_real_cagr = ((g_real.iloc[-1] / g_real.iloc[0]) ** (1 / yrs) - 1) * 100
     s_real_cagr = ((s_real_growth.iloc[-1] / s_real_growth.iloc[0]) ** (1 / yrs) - 1) * 100
@@ -347,10 +367,12 @@ def sp500_stats(sp: pd.DataFrame, gold: pd.Series) -> dict:
         "sp500_real_cagr_pct": round(s_real_cagr, 2),
         "gold_growth_of_1": round(float(g.iloc[-1] / g.iloc[0]), 1),
         "sp500_growth_of_1": round(float(s["growth"].iloc[-1] / s["growth"].iloc[0]), 1),
-        "gold_stdev_pct": round(float(g_ann.std()), 2),
-        "sp500_stdev_pct": round(float(s_ann.std()), 2),
-        "gold_worst_year": {"year": int(g_ann.idxmin()), "pct": round(float(g_ann.min()), 1)},
-        "sp500_worst_year": {"year": int(s_ann.idxmin()), "pct": round(float(s_ann.min()), 1)},
+        # Same complete years on both sides, so the volatility figures and the
+        # worst-year comparison describe an identical window.
+        "gold_stdev_pct": round(float(g_c.std()), 2),
+        "sp500_stdev_pct": round(float(s_c.std()), 2),
+        "gold_worst_year": {"year": int(g_c.idxmin()), "pct": round(float(g_c.min()), 1)},
+        "sp500_worst_year": {"year": int(s_c.idxmin()), "pct": round(float(s_c.min()), 1)},
         "gold_max_drawdown_pct": max_drawdown(g)["max_drawdown_pct"],
         "sp500_max_drawdown_pct": max_drawdown(s["growth"])["max_drawdown_pct"],
         "correlation_annual": round(float(np.corrcoef(g_c, s_c)[0, 1]), 2),
@@ -365,11 +387,23 @@ def build_summary(monthly: pd.Series, cpi: pd.Series, sp: pd.DataFrame) -> dict:
     real = deflate(modern, cpi)
 
     annual = annual_table(monthly)
+    # Annual statistics use complete calendar years only (1972-2025 here).
+    # The running year is reported separately as a year-to-date figure so a
+    # partial twelve months cannot pull the mean or the standard deviation.
+    years_done = complete_years(monthly)
+    first_return_year = years_done[0] + 1
+    stat_years = [y for y in years_done if y >= first_return_year]
     ann_modern = annual[annual.index >= MODERN_START]
-    rets = ann_modern["return_pct"].dropna()
+    rets = ann_modern["return_pct"].loc[stat_years].dropna()
 
     real_annual = annual_table(real)
-    real_rets = real_annual["return_pct"].dropna()
+    real_rets = real_annual["return_pct"].loc[stat_years].dropna()
+
+    ytd_year = int(as_of.year)
+    ytd_pct = (float(monthly.iloc[-1]) / float(annual.loc[ytd_year - 1, "year_end_price"]) - 1) * 100
+    ytd_real_pct = (
+        float(real.iloc[-1]) / float(real_annual.loc[ytd_year - 1, "year_end_price"]) - 1
+    ) * 100
 
     monthly_ret = modern.pct_change().dropna()
     vol_ann = float(monthly_ret.std() * np.sqrt(12) * 100)
@@ -401,10 +435,9 @@ def build_summary(monthly: pd.Series, cpi: pd.Series, sp: pd.DataFrame) -> dict:
     above_1980 = real[(real.index > pd.Timestamp("1980-01-31")) & (real >= real_1980)]
     cpi_now = float(cpi.reindex(monthly.index).ffill().iloc[-1])
     cpi_1971 = float(cpi.reindex(monthly.index).ffill().loc[: pd.Timestamp("1971-12-31")].iloc[-1])
-    inflation_annual = (real_annual["avg_price"].pct_change() * 0)  # placeholder, replaced below
     cpi_annual = cpi.groupby(cpi.index.year).mean().pct_change() * 100
 
-    sp_stats = sp500_stats(sp, monthly)
+    sp_stats = sp500_stats(sp, monthly, cpi)
 
     # Seasonality and the inflation link.
     seas = seasonality(monthly)
@@ -420,7 +453,11 @@ def build_summary(monthly: pd.Series, cpi: pd.Series, sp: pd.DataFrame) -> dict:
         "cpi_source_url": CPI_URL,
         "sp500_source": "Robert Shiller monthly dataset via Datahub (price, dividends, CPI)",
         "sp500_source_url": SP500_URL,
-        "coverage": {"first_month": str(monthly.index[0].date()), "last_month": str(monthly.index[-1].date())},
+        "coverage": {
+            "first_month": str(monthly.index[0].date()),
+            "last_month": str(monthly.index[-1].date()),
+            "modern_months": int(len(modern)),
+        },
         "base_price_usd_oz": base_price,
         "base_price_month": str(monthly.index[-1].strftime("%Y-%m")),
         "cagr_pct": {
@@ -428,6 +465,19 @@ def build_summary(monthly: pd.Series, cpi: pd.Series, sp: pd.DataFrame) -> dict:
             for y in (5, 10, 20, 30, 40, 55)
         },
         "cagr_since_1971_pct": round(cagr(monthly, as_of.year - MODERN_START, as_of) or 0.0, 2),
+        "annual_stats_window": {
+            "first_year": int(rets.index.min()),
+            "last_year": int(rets.index.max()),
+            "years": int(rets.shape[0]),
+        },
+        "current_year_ytd": {
+            "year": ytd_year,
+            "months": int(monthly[monthly.index.year == ytd_year].shape[0]),
+            "nominal_pct": round(ytd_pct, 1),
+            "real_pct": round(ytd_real_pct, 1),
+            "from_price": float(annual.loc[ytd_year - 1, "year_end_price"]),
+            "to_price": float(monthly.iloc[-1]),
+        },
         "annual_return_stats_pct": {
             "mean": round(float(rets.mean()), 2),
             "median": round(float(rets.median()), 2),
@@ -541,10 +591,12 @@ def chart_long_run(monthly: pd.Series) -> Path:
     ax.set_title("Gold price, monthly average, USD per troy ounce (1971-2026, log scale)")
     peak_1980 = m.loc["1980-01":"1980-12"].idxmax()
     peak_2011 = m.loc["2011-01":"2011-12"].idxmax()
-    ax.annotate("Jan 1980 peak\n$675", xy=(peak_1980, m.loc[peak_1980]), xytext=(-8, -55),
+    ax.annotate(f"{peak_1980.strftime('%b %Y')} peak\n${m.loc[peak_1980]:,.0f}",
+                xy=(peak_1980, m.loc[peak_1980]), xytext=(-8, -55),
                 textcoords="offset points", fontsize=8.5, ha="center",
                 arrowprops=dict(arrowstyle="->", lw=0.8, color=DARK))
-    ax.annotate("Sep 2011 peak\n$1,772", xy=(peak_2011, m.loc[peak_2011]), xytext=(-30, 28),
+    ax.annotate(f"{peak_2011.strftime('%b %Y')} peak\n${m.loc[peak_2011]:,.0f}",
+                xy=(peak_2011, m.loc[peak_2011]), xytext=(-30, 28),
                 textcoords="offset points", fontsize=8.5, ha="center",
                 arrowprops=dict(arrowstyle="->", lw=0.8, color=DARK))
     top = m.idxmax()
@@ -675,7 +727,10 @@ def chart_rolling_4y(monthly: pd.Series, summary: dict) -> Path:
 
 def chart_annual_hist(monthly: pd.Series, summary: dict) -> Path:
     a = annual_returns(monthly)
-    a = a[a.index >= MODERN_START + 1]  # 1972 onwards: free-market years only
+    # Free-market years only, and no running year: a partial twelve months
+    # does not belong in a distribution of annual returns.
+    complete = set(complete_years(monthly))
+    a = a[[(y in complete) and y > MODERN_START for y in a.index]]
     st = summary["annual_return_stats_pct"]
     fig, ax = plt.subplots(figsize=(9.2, 4.2))
     bins = np.arange(-40, 125, 10)
