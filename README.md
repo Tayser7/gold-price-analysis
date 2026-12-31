@@ -60,13 +60,13 @@ overlapping windows, and their percentiles become the scenario assumptions:
 
 | Percentile | Annualised return | Implied price in 2030 |
 | --- | --- | --- |
-| p5 | -8.2% | $2,717 |
+| p5 | -8.2% | $2,718 |
 | p10 | -6.8% | $2,879 |
-| p25 | -1.1% | $3,653 |
-| p50 | +6.0% | $4,824 |
-| p75 | +16.4% | $7,005 |
+| p25 | -1.1% | $3,652 |
+| p50 | +6.0% | $4,825 |
+| p75 | +16.4% | $7,004 |
 | p90 | +23.2% | $8,817 |
-| p95 | +31.1% | $11,270 |
+| p95 | +31.1% | $11,272 |
 
 The three scenarios apply p25, p50 and p75 to the November 2026 price of $3,821:
 conservative -1.12%/yr, base
