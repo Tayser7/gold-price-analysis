@@ -90,3 +90,22 @@ def test_after_deep_drawdown_reports_a_distribution():
     out = ga.after_deep_drawdown(monthly(values, start="1971-01-31"), threshold=-20)
     assert out["months_in_state"] == 12
     assert out["median_next_12m_pct"] == pytest.approx(0.0)
+
+
+def test_gold_in_ils_multiplies_by_the_exchange_rate():
+    gold = monthly([100, 200])
+    fx = pd.Series([4.0, 5.0], index=gold.index)
+    df = ga.gold_in_ils(gold, fx)
+    assert list(df["ils"]) == [400.0, 1000.0]
+
+
+def test_ils_summary_reports_the_window_and_the_cagr():
+    gold = monthly([100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 121],
+                   start="2000-01-31")
+    fx = pd.Series([4.0] * len(gold), index=gold.index)
+    out = ga.ils_summary(gold, fx)
+    assert out["window"]["first_month"] == "2000-01"
+    assert out["gold_ils_first"] == 400
+    assert out["gold_ils_last"] == 484
+    # The rate never moves, so the shekel and dollar returns are identical.
+    assert out["gold_ils_cagr_pct"] == out["gold_usd_cagr_pct"]
